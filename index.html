@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Matrícula e Contrato 2027 — Colégio Inovar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Times+New+Roman&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            inovar: {
+              navy: '#0B2D5B',
+              navyDark: '#071E3D',
+              blue: '#0066B3',
+              cyan: '#009EE3',
+              orange: '#F58220',
+              orangeHover: '#D96D10',
+              bg: '#F4F7FB'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'sans-serif'],
+            serif: ['"Times New Roman"', 'Times', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Estilos gerais e de validação */
+    body {
+      background-color: #F4F7FB;
+      color: #1E293B;
+    }
+
+    .field-error {
+      border-color: #DC2626 !important;
+      background-color: #FEF2F2 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
+    }
+
+    /* Estilos da folha de contrato A4 */
+    .contract-paper {
+      font-family: "Times New Roman", Times, serif;
+      color: #000000;
+      background: #FFFFFF;
+      line-height: 1.42;
+      font-size: 11.5pt;
+    }
+
+    .contract-paper p {
+      text-align: justify;
+      margin-bottom: 6px;
+    }
+
+    .contract-paper .clause-title {
+      font-weight: bold;
+    }
+
+    .contract-paper .chapter-title {
+      font-weight: bold;
+      text-align: center;
+      text-transform: uppercase;
+      margin-top: 14px;
+      margin-bottom: 8px;
+      font-size: 12pt;
+    }
+
+    .contract-fill {
+      font-weight: bold;
+      color: #0B2D5B;
+      border-bottom: 1px solid #334155;
+      padding: 0 4px;
+      display: inline-block;
+      min-width: 60px;
+    }
+
+    .contract-table, .contract-table th, .contract-table td {
+      border: 1px solid #000000;
+      border-collapse: collapse;
+    }
+
+    .contract-table th, .contract-table td {
+      padding: 4px 8px;
+      font-size: 10.5pt;
+    }
+
+    /* Regras de Impressão A4 */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-area-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .contract-paper {
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        font-size: 10.5pt !important;
+        line-height: 1.35 !important;
+      }
+      .contract-fill {
+        color: #000000 !important;
+      }
+      .page-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 1.4cm 1.5cm 1.4cm 1.5cm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans">
+
+  <!-- CABEÇALHO INSTITUCIONAL (NÃO IMPRESSO) -->
+  <header class="no-print bg-gradient-to-r from-inovar-navy via-inovar-navyDark to-inovar-navy text-white shadow-lg border-b-4 border-inovar-orange">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <!-- Logotipo Vetorial Fiel ao Colégio Inovar -->
+        <div class="bg-white p-2 rounded-2xl shadow-md flex-shrink-0">
+          <svg width="64" height="64" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Colégio Inovar">
+            <!-- Arco Laranja Esquerdo -->
+            <path d="M52 10C22 16 6 46 14 76C19 94 34 107 52 112C36 104 25 89 22 70C18 44 32 20 52 10Z" fill="#F58220"/>
+            <!-- Arco Azul Celeste Superior -->
+            <path d="M40 24C64 12 94 22 104 46C110 60 108 75 100 87C103 73 101 58 93 45C80 26 57 20 40 24Z" fill="#009EE3"/>
+            <!-- Arco Azul Marinho Inferior -->
+            <path d="M18 96C42 118 82 118 104 94C112 85 116 74 116 62C113 76 105 88 92 96C69 110 38 108 18 96Z" fill="#0B2D5B"/>
+            <!-- Texto Colégio -->
+            <text x="60" y="39" text-anchor="middle" fill="#0066B3" font-family="Inter, sans-serif" font-weight="800" font-size="13">Colégio</text>
+            <!-- Emblema C I -->
+            <path d="M56 48C43 48 35 56 35 67C35 78 43 86 56 86C61 86 65 84 68 81L62 75C60 77 58 78 55 78C48 78 44 73 44 67C44 61 48 56 55 56C58 56 60 57 62 59L68 53C65 50 61 48 56 48Z" fill="#0066B3"/>
+            <rect x="71" y="48" width="11" height="38" rx="2" fill="#0066B3"/>
+            <!-- Órbita atômica -->
+            <ellipse cx="76" cy="67" rx="16" ry="6" transform="rotate(-25 76 67)" stroke="#009EE3" stroke-width="2"/>
+            <ellipse cx="76" cy="67" rx="16" ry="6" transform="rotate(25 76 67)" stroke="#F58220" stroke-width="2"/>
+            <!-- Texto Inovar -->
+            <text x="61" y="102" text-anchor="middle" fill="#0B2D5B" font-family="Inter, sans-serif" font-weight="800" font-size="15">Inovar</text>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">COLÉGIO INOVAR</h1>
+            <span class="bg-inovar-orange text-white text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Matrículas 2027</span>
+          </div>
+          <p class="text-xs sm:text-sm text-sky-200 mt-0.5">Escolinha Turma do Pererê S/C Ltda • CNPJ: 00.968.421/0001-00 • INEP: 23199679</p>
+          <p class="text-xs text-slate-300">Rua Cruz Abreu, 765 — São João do Tauape, Fortaleza - CE</p>
+        </div>
+      </div>
+
+      <!-- Botões de Ação Rápida no Topo -->
+      <div class="flex items-center gap-2 self-end md:self-center">
+        <button type="button" onclick="fillSampleData()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/20 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4 text-inovar-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Preencher Teste
+        </button>
+        <button type="button" onclick="resetForm()" class="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-100 text-xs sm:text-sm font-semibold border border-red-400/30 transition cursor-pointer">
+          Limpar Tudo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- BARRA DE PROGRESSO DO WIZARD (NÃO IMPRESSA) -->
+    <div class="no-print mb-8 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" id="stepper-container">
+        <!-- Etapa 1 -->
+        <button type="button" onclick="tryGoToStep(1)" id="step-tab-1" class="step-tab flex items-center gap-3 p-3 rounded-xl border-2 border-inovar-blue bg-sky-50/70 text-left transition cursor-pointer">
+          <span class="w-8 h-8 rounded-full bg-inovar-blue text-white font-bold text-sm flex items-center justify-center flex-shrink-0">1</span>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-inovar-blue">Etapa 1</div>
+            <div class="text-xs sm:text-sm font-bold text-inovar-navy leading-tight">Contratante</div>
+          </div>
+        </button>
+
+        <!-- Etapa 2 -->
+        <button type="button" onclick="tryGoToStep(2)" id="step-tab-2" class="step-tab flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+          <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center flex-shrink-0">2</span>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Etapa 2</div>
+            <div class="text-xs sm:text-sm font-bold text-slate-600 leading-tight">Aluno(a) e Filiação</div>
+          </div>
+        </button>
+
+        <!-- Etapa 3 -->
+        <button type="button" onclick="tryGoToStep(3)" id="step-tab-3" class="step-tab flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+          <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center flex-shrink-0">3</span>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Etapa 3</div>
+            <div class="text-xs sm:text-sm font-bold text-slate-600 leading-tight">Ficha Financeira</div>
+          </div>
+        </button>
+
+        <!-- Etapa 4 -->
+        <button type="button" onclick="tryGoToStep(4)" id="step-tab-4" class="step-tab flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
+          <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center flex-shrink-0">4</span>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Etapa 4</div>
+            <div class="text-xs sm:text-sm font-bold text-slate-600 leading-tight">Contrato Completo</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- CAIXA DE ALERTA DE VALIDAÇÃO (NÃO IMPRESSA) -->
+    <div id="validation-banner" class="no-print hidden mb-6 bg-red-50 border-l-4 border-red-600 text-red-800 p-4 rounded-xl shadow-sm flex items-start gap-3">
+      <svg class="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      <div class="flex-1">
+        <h3 class="font-bold text-sm sm:text-base">Atenção! Preencha todos os campos obrigatórios (<span class="text-red-600">*</span>) antes de avançar.</h3>
+        <p id="validation-list" class="text-xs sm:text-sm mt-1 text-red-700"></p>
+      </div>
+      <button type="button" onclick="hideValidationBanner()" class="text-red-500 hover:text-red-700 font-bold text-lg leading-none cursor-pointer">&times;</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ETAPA 1: DADOS DO CONTRATANTE (RESPONSÁVEL FINANCEIRO)                -->
+    <!-- ===================================================================== -->
+    <section id="step-1" class="no-print bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8">
+      <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-inovar-navy">1. Dados do Contratante (Responsável Financeiro)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Esses dados preencherão automaticamente a qualificação do Contratante no contrato.</p>
+        </div>
+        <span class="text-xs font-semibold text-red-600 bg-red-50 px-3 py-1 rounded-full self-start">* Campos obrigatórios</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        <!-- Nome Completo -->
+        <div class="md:col-span-8">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nome Completo do Contratante <span class="text-red-600">*</span></label>
+          <input type="text" id="c_nome" data-required="true" data-label="Nome Completo do Contratante" placeholder="Ex: Maria Helena da Silva Souza" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Parentesco -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Parentesco com o(a) Aluno(a) <span class="text-red-600">*</span></label>
+          <select id="c_parentesco" data-required="true" data-label="Parentesco com o(a) Aluno(a)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm bg-white">
+            <option value="">Selecione...</option>
+            <option value="Mãe">Mãe</option>
+            <option value="Pai">Pai</option>
+            <option value="Avô/Avó">Avô / Avó</option>
+            <option value="Tio/Tia">Tio / Tia</option>
+            <option value="Responsável Legal">Responsável Legal</option>
+          </select>
+        </div>
+
+        <!-- CPF -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">CPF <span class="text-red-600">*</span></label>
+          <input type="text" id="c_cpf" data-required="true" data-label="CPF do Contratante" maxlength="14" oninput="maskCPF(this)" placeholder="000.000.000-00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm" />
+        </div>
+
+        <!-- RG -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">RG (Opcional)</label>
+          <input type="text" id="c_rg" placeholder="Ex: 2008012345-6 SSP/CE" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Data de Nascimento -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Data de Nascimento <span class="text-red-600">*</span></label>
+          <input type="text" id="c_nascimento" data-required="true" data-label="Data de Nascimento" maxlength="10" oninput="maskDate(this)" placeholder="DD/MM/AAAA" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm" />
+        </div>
+
+        <!-- Estado Civil -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Estado Civil <span class="text-red-600">*</span></label>
+          <select id="c_estadocivil" data-required="true" data-label="Estado Civil" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm bg-white">
+            <option value="">Selecione...</option>
+            <option value="Solteiro(a)">Solteiro(a)</option>
+            <option value="Casado(a)">Casado(a)</option>
+            <option value="Separado(a)">Separado(a)</option>
+            <option value="Divorciado(a)">Divorciado(a)</option>
+            <option value="Viúvo(a)">Viúvo(a)</option>
+            <option value="União Estável">União Estável</option>
+          </select>
+        </div>
+
+        <!-- Profissão -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Profissão <span class="text-red-600">*</span></label>
+          <input type="text" id="c_profissao" data-required="true" data-label="Profissão" placeholder="Ex: Administradora" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Local de Trabalho -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Local de Trabalho</label>
+          <input type="text" id="c_trabalho" placeholder="Ex: Empresa / Órgão (Opcional)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- CEP -->
+        <div class="md:col-span-3">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">CEP <span class="text-red-600">*</span></label>
+          <div class="relative">
+            <input type="text" id="c_cep" data-required="true" data-label="CEP" maxlength="9" oninput="maskCEP(this)" onblur="fetchCEP()" placeholder="60000-000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm" />
+            <span id="cep-loading" class="hidden absolute right-3 top-2.5 text-xs text-inovar-cyan font-semibold">Buscando...</span>
+          </div>
+        </div>
+
+        <!-- Endereço (Rua) -->
+        <div class="md:col-span-7">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Endereço (Rua / Avenida) <span class="text-red-600">*</span></label>
+          <input type="text" id="c_rua" data-required="true" data-label="Endereço (Rua)" placeholder="Ex: Rua Cruz Abreu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Número -->
+        <div class="md:col-span-2">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nº <span class="text-red-600">*</span></label>
+          <input type="text" id="c_numero" data-required="true" data-label="Número do Endereço" placeholder="Ex: 765" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Bairro -->
+        <div class="md:col-span-5">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Bairro <span class="text-red-600">*</span></label>
+          <input type="text" id="c_bairro" data-required="true" data-label="Bairro" placeholder="Ex: São João do Tauape" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Cidade -->
+        <div class="md:col-span-5">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Cidade <span class="text-red-600">*</span></label>
+          <input type="text" id="c_cidade" data-required="true" data-label="Cidade" value="FORTALEZA" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- UF -->
+        <div class="md:col-span-2">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">UF <span class="text-red-600">*</span></label>
+          <input type="text" id="c_uf" data-required="true" data-label="UF" maxlength="2" value="CE" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Telefone -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Telefone (Opcional)</label>
+          <input type="text" id="c_telefone" maxlength="15" oninput="maskPhone(this)" placeholder="(85) 3257-0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm" />
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">WhatsApp <span class="text-red-600">*</span></label>
+          <input type="text" id="c_whatsapp" data-required="true" data-label="WhatsApp do Contratante" maxlength="15" oninput="maskPhone(this)" placeholder="(85) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm" />
+        </div>
+
+        <!-- E-mail -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">E-mail <span class="text-red-600">*</span></label>
+          <input type="email" id="c_email" data-required="true" data-label="E-mail do Contratante" placeholder="responsavel@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm lowercase" />
+        </div>
+      </div>
+
+      <!-- Botões de Navegação Etapa 1 -->
+      <div class="mt-8 pt-5 border-t border-slate-100 flex justify-end">
+        <button type="button" onclick="nextStep(1)" class="px-6 py-3 rounded-xl bg-inovar-orange hover:bg-inovar-orangeHover text-white font-bold text-sm shadow-md shadow-orange-500/20 transition flex items-center gap-2 cursor-pointer">
+          Próxima Etapa: Dados do(a) Aluno(a)
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ETAPA 2: DADOS DO(A) ALUNO(A) E FILIAÇÃO                              -->
+    <!-- ===================================================================== -->
+    <section id="step-2" class="no-print hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8">
+      <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-inovar-navy">2. Dados do(a) Aluno(a) e Filiação</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Informações escolares, filiação, guarda e saúde do estudante.</p>
+        </div>
+        <span class="text-xs font-semibold text-red-600 bg-red-50 px-3 py-1 rounded-full self-start">* Campos obrigatórios</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        <!-- Nome do Aluno -->
+        <div class="md:col-span-8">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nome Completo do(a) Aluno(a) <span class="text-red-600">*</span></label>
+          <input type="text" id="a_nome" data-required="true" data-label="Nome do(a) Aluno(a)" placeholder="Ex: João Miguel da Silva Barbosa" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Nº de Matrícula -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nº de Matrícula (Opcional)</label>
+          <input type="text" id="a_matricula" placeholder="Ex: 2027-001 (deixe vazio p/ secretaria)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Série / Ano -->
+        <div class="md:col-span-6">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Série / Ano <span class="text-red-600">*</span></label>
+          <select id="a_serie" data-required="true" data-label="Série / Ano" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm bg-white">
+            <option value="">Selecione a série...</option>
+            <optgroup label="Educação Infantil">
+              <option value="INFANTIL II">INFANTIL II</option>
+              <option value="INFANTIL III">INFANTIL III</option>
+              <option value="INFANTIL IV">INFANTIL IV</option>
+              <option value="INFANTIL V">INFANTIL V</option>
+            </optgroup>
+            <optgroup label="Ensino Fundamental I">
+              <option value="1º ANO - ENSINO FUNDAMENTAL">1º ANO - ENSINO FUNDAMENTAL</option>
+              <option value="2º ANO - ENSINO FUNDAMENTAL">2º ANO - ENSINO FUNDAMENTAL</option>
+              <option value="3º ANO - ENSINO FUNDAMENTAL">3º ANO - ENSINO FUNDAMENTAL</option>
+              <option value="4º ANO - ENSINO FUNDAMENTAL">4º ANO - ENSINO FUNDAMENTAL</option>
+              <option value="5º ANO - ENSINO FUNDAMENTAL">5º ANO - ENSINO FUNDAMENTAL</option>
+            </optgroup>
+            <optgroup label="Ensino Fundamental II">
+              <option value="6º ANO - ENSINO FUNDAMENTAL">6º ANO - ENSINO FUNDAMENTAL</option>
+              <option value="7º ANO - ENSINO FUNDAMENTAL">7º ANO - ENSINO FUNDAMENTAL</option>
+              <option value="8º ANO - ENSINO FUNDAMENTAL">8º ANO - ENSINO FUNDAMENTAL</option>
+              <option value="9º ANO - ENSINO FUNDAMENTAL">9º ANO - ENSINO FUNDAMENTAL</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Turno -->
+        <div class="md:col-span-6">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Turno <span class="text-red-600">*</span></label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-slate-300 cursor-pointer hover:bg-sky-50 transition">
+              <input type="radio" name="a_turno" value="Manhã" class="w-4 h-4 text-inovar-blue" />
+              <span class="text-sm font-semibold text-slate-700">Manhã</span>
+            </label>
+            <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-slate-300 cursor-pointer hover:bg-sky-50 transition">
+              <input type="radio" name="a_turno" value="Tarde" class="w-4 h-4 text-inovar-blue" />
+              <span class="text-sm font-semibold text-slate-700">Tarde</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Nome do Pai -->
+        <div class="md:col-span-6">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nome do Pai do(a) Aluno(a) <span class="text-red-600">*</span></label>
+          <input type="text" id="a_pai" data-required="true" data-label="Nome do Pai do(a) Aluno(a)" placeholder="Ex: Carlos Eduardo Barbosa" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Nome da Mãe -->
+        <div class="md:col-span-6">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nome da Mãe do(a) Aluno(a) <span class="text-red-600">*</span></label>
+          <input type="text" id="a_mae" data-required="true" data-label="Nome da Mãe do(a) Aluno(a)" placeholder="Ex: Maria Helena da Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Situação dos Pais -->
+        <div class="md:col-span-6">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Pais do(a) Aluno(a) são: <span class="text-red-600">*</span></label>
+          <select id="a_situacao_pais" data-required="true" data-label="Situação dos Pais do(a) Aluno(a)" onchange="toggleGuardaField()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm bg-white">
+            <option value="">Selecione...</option>
+            <option value="Casados">Casados</option>
+            <option value="Separados">Separados</option>
+            <option value="Divorciados">Divorciados</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+
+        <!-- Modalidade de Guarda (Condicional) -->
+        <div class="md:col-span-6" id="guarda-wrapper">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Se Divorciados/Separados, Modalidade de Guarda:</label>
+          <select id="a_guarda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm bg-white">
+            <option value="">Não se aplica</option>
+            <option value="Unilateral">Unilateral</option>
+            <option value="Compartilhada">Compartilhada</option>
+          </select>
+        </div>
+
+        <!-- WhatsApp / Telefone dos Pais -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Telefone / WhatsApp dos Pais (Opcional)</label>
+          <input type="text" id="a_fone_pais" maxlength="15" oninput="maskPhone(this)" placeholder="(85) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm" />
+        </div>
+
+        <!-- Outro Contato -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Outro Contato (Emergência) <span class="text-red-600">*</span></label>
+          <input type="text" id="a_outro_contato" data-required="true" data-label="Outro Contato de Emergência" placeholder="Ex: Avó (85) 98765-4321" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- E-mail Pedagógico -->
+        <div class="md:col-span-4">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">E-mail dos Pais</label>
+          <input type="email" id="a_email_pais" placeholder="pais@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm lowercase" />
+        </div>
+
+        <!-- Alergias -->
+        <div class="md:col-span-6">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Alergias / Restrições Médicas</label>
+          <input type="text" id="a_alergias" placeholder="Ex: Nenhuma (ou informe laudo/alergia alimentar)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+
+        <!-- Observações -->
+        <div class="md:col-span-6">
+          <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Observações Gerais</label>
+          <input type="text" id="a_observacoes" placeholder="Ex: Pessoas autorizadas a buscar, observações cadastrais..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
+        </div>
+      </div>
+
+      <!-- Botões de Navegação Etapa 2 -->
+      <div class="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row justify-between gap-3">
+        <button type="button" onclick="goToStep(1)" class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          Voltar para Contratante
+        </button>
+        <button type="button" onclick="nextStep(2)" class="px-6 py-3 rounded-xl bg-inovar-orange hover:bg-inovar-orangeHover text-white font-bold text-sm shadow-md shadow-orange-500/20 transition flex items-center justify-center gap-2 cursor-pointer">
+          Próxima Etapa: Ficha Financeira
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ETAPA 3: DETALHAMENTO FINANCEIRO E FICHA FINANCEIRA                   -->
+    <!-- ===================================================================== -->
+    <section id="step-3" class="no-print hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8">
+      <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-inovar-navy">3. Detalhamento Financeiro e Ficha Financeira (2027)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Confira ou ajuste o valor da anuidade e o parcelamento antes de gerar o contrato.</p>
+        </div>
+        <span class="text-xs font-semibold text-red-600 bg-red-50 px-3 py-1 rounded-full self-start">* Campos obrigatórios</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-6 bg-sky-50/60 p-4 rounded-2xl border border-sky-100">
+        <!-- Valor Anuidade -->
+        <div>
+          <label class="block text-xs sm:text-sm font-semibold text-inovar-navy mb-1">Valor do Contrato (Anuidade R$) <span class="text-red-600">*</span></label>
+          <input type="text" id="f_anuidade" data-required="true" data-label="Valor do Contrato (Anuidade)" value="7.854,10" oninput="recalculateInstallments()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm font-bold text-inovar-navy" />
+        </div>
+
+        <!-- Quantidade de Parcelas -->
+        <div>
+          <label class="block text-xs sm:text-sm font-semibold text-inovar-navy mb-1">Quantidade de Parcelas <span class="text-red-600">*</span></label>
+          <select id="f_qtd_parcelas" data-required="true" data-label="Quantidade de Parcelas" onchange="recalculateInstallments()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm font-bold text-inovar-navy">
+            <option value="12" selected>12 parcelas</option>
+            <option value="11">11 parcelas</option>
+            <option value="10">10 parcelas</option>
+            <option value="6">6 parcelas</option>
+            <option value="1">1 parcela (À vista)</option>
+          </select>
+        </div>
+
+        <!-- Dia de Vencimento -->
+        <div>
+          <label class="block text-xs sm:text-sm font-semibold text-inovar-navy mb-1">Dia de Vencimento (2ª em diante) <span class="text-red-600">*</span></label>
+          <select id="f_dia_vencimento" data-required="true" data-label="Dia de Vencimento" onchange="recalculateInstallments()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm font-bold text-inovar-navy">
+            <option value="05">Todo dia 05</option>
+            <option value="10" selected>Todo dia 10 (Padrão Contrato)</option>
+            <option value="15">Todo dia 15</option>
+            <option value="20">Todo dia 20</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tabela Editável da Ficha Financeira -->
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-inovar-navy text-white text-xs uppercase tracking-wider">
+              <th class="py-3 px-4">Parcela</th>
+              <th class="py-3 px-4">Vencimento</th>
+              <th class="py-3 px-4">Valor da Parcela (R$)</th>
+            </tr>
+          </thead>
+          <tbody id="ficha-editor-body" class="divide-y divide-slate-200 text-sm">
+            <!-- Preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Botões de Navegação Etapa 3 -->
+      <div class="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row justify-between gap-3">
+        <button type="button" onclick="goToStep(2)" class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          Voltar para Aluno(a)
+        </button>
+        <button type="button" onclick="nextStep(3)" class="px-6 py-3 rounded-xl bg-inovar-blue hover:bg-inovar-navy text-white font-bold text-sm shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+          Gerar Contrato Completo 2027
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ETAPA 4: CONTRATO COMPLETO NA ÍNTEGRA E IMPRESSÃO                     -->
+    <!-- ===================================================================== -->
+    <section id="step-4" class="hidden">
+      <!-- Barra de Ações do Contrato (NÃO IMPRESSA) -->
+      <div class="no-print mb-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-inovar-navy text-sm sm:text-base">Contrato Preenchido com Sucesso!</h3>
+            <p class="text-xs text-slate-500">Todas as cláusulas originais foram mantidas na íntegra. Clique em imprimir para gerar o PDF ou papel.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
+          <button type="button" onclick="goToStep(1)" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
+            Editar Dados
+          </button>
+          <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-inovar-orange hover:bg-inovar-orangeHover text-white font-bold text-xs sm:text-sm shadow-md shadow-orange-500/25 transition flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Imprimir / Salvar PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- DOCUMENTO DO CONTRATO NA ÍNTEGRA (FOLHA A4) -->
+      <div id="print-area-wrapper" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-12 max-w-[210mm] mx-auto">
+        <div class="contract-paper" id="contract-document">
+
+          <!-- CABEÇALHO DO CONTRATO -->
+          <div class="text-center border-b-2 border-black pb-3 mb-4">
+            <div class="flex items-center justify-center gap-3 mb-1">
+              <svg width="46" height="46" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M52 10C22 16 6 46 14 76C19 94 34 107 52 112C36 104 25 89 22 70C18 44 32 20 52 10Z" fill="#F58220"/>
+                <path d="M40 24C64 12 94 22 104 46C110 60 108 75 100 87C103 73 101 58 93 45C80 26 57 20 40 24Z" fill="#009EE3"/>
+                <path d="M18 96C42 118 82 118 104 94C112 85 116 74 116 62C113 76 105 88 92 96C69 110 38 108 18 96Z" fill="#0B2D5B"/>
+                <path d="M56 48C43 48 35 56 35 67C35 78 43 86 56 86C61 86 65 84 68 81L62 75C60 77 58 78 55 78C48 78 44 73 44 67C44 61 48 56 55 56C58 56 60 57 62 59L68 53C65 50 61 48 56 48Z" fill="#0066B3"/>
+                <rect x="71" y="48" width="11" height="38" rx="2" fill="#0066B3"/>
+              </svg>
+              <div class="text-left">
+                <div style="font-size: 18pt; font-weight: bold; letter-spacing: 2px; line-height: 1;">COLÉGIO INOVAR</div>
+                <div style="font-size: 9.5pt;">Rua: Cruz Abreu, 765, São João do Tauape Fone: (85) 3257-3687/ (85) 98960-5500/ (85) 99236-3663</div>
+                <div style="font-size: 9.5pt;">CNPJ 00.968.421/0001-00 INEP 23199679</div>
+              </div>
+            </div>
+          </div>
+
+          <h1 style="text-align: center; font-weight: bold; font-size: 13pt; margin-bottom: 10px; text-decoration: underline;">
+            CONTRATO DE PRESTAÇÃO DE SERVIÇOS EDUCACIONAIS – 2027.
+          </h1>
+
+          <!-- CONTRATADA -->
+          <p>
+            <strong>CONTRATADA:</strong><br/>
+            <strong>COLÉGIO INOVAR – Escolinha Turma do Pererê S/C Ltda</strong>, pessoa jurídica de direito privado devidamente inscrita no CNPJ: 00.968.421/0001-00, com sede, na RUA CRUZ ABREU n° 765, Bairro: TAUAPE, Cidade/UF: FORTALEZA-CE, Cep: 60.130-440, Telefones: (85) 3257-3687, Whatsapp: (85) 98960-5500 / (85) 99236-3663, e-mail: escolinhaturmadoperere@hotmail.com, neste ato representada por seu representante legal;
+          </p>
+
+          <!-- QUADRO DO CONTRATANTE E ALUNO PREENCHIDO AUTOMATICAMENTE -->
+          <div style="border: 1px solid #000; padding: 8px 10px; margin: 10px 0; font-size: 10.5pt; line-height: 1.55;">
+            <div style="font-weight: bold; margin-bottom: 4px; text-decoration: underline;">CONTRATANTE:</div>
+            <div>
+              <strong>Nome:</strong> <span class="contract-fill" id="out_c_nome" style="min-width: 72%;"></span>
+            </div>
+            <div>
+              <strong>Endereço: Rua -</strong> <span class="contract-fill" id="out_c_rua" style="min-width: 58%;"></span>
+              <strong>Nº</strong> <span class="contract-fill" id="out_c_numero" style="min-width: 12%;"></span>
+            </div>
+            <div>
+              <strong>Bairro -</strong> <span class="contract-fill" id="out_c_bairro" style="min-width: 34%;"></span>
+              <strong>Cidade:</strong> <span class="contract-fill" id="out_c_cidade" style="min-width: 28%;"></span>
+              <strong>UF:</strong> <span class="contract-fill" id="out_c_uf" style="min-width: 6%;"></span>
+            </div>
+            <div>
+              <strong>CEP:</strong> <span class="contract-fill" id="out_c_cep" style="min-width: 22%;"></span>
+              <strong>Telefone:</strong> <span class="contract-fill" id="out_c_telefone" style="min-width: 26%;"></span>
+              <strong>Whatsapp:</strong> <span class="contract-fill" id="out_c_whatsapp" style="min-width: 26%;"></span>
+            </div>
+            <div>
+              <strong>Email:</strong> <span class="contract-fill" id="out_c_email" style="min-width: 48%;"></span>
+              <strong>Parentesco com o(a) aluno(a):</strong> <span class="contract-fill" id="out_c_parentesco" style="min-width: 22%;"></span>
+            </div>
+            <div>
+              <strong>Estado Civil:</strong> <span class="contract-fill" id="out_c_estadocivil" style="min-width: 24%;"></span>
+              <strong>RG:</strong> <span class="contract-fill" id="out_c_rg" style="min-width: 28%;"></span>
+              <strong>CPF:</strong> <span class="contract-fill" id="out_c_cpf" style="min-width: 26%;"></span>
+            </div>
+            <div>
+              <strong>Data de Nascimento:</strong> <span class="contract-fill" id="out_c_nascimento" style="min-width: 20%;"></span>
+              <strong>Profissão:</strong> <span class="contract-fill" id="out_c_profissao" style="min-width: 45%;"></span>
+            </div>
+            <div>
+              <strong>Local de Trabalho:</strong> <span class="contract-fill" id="out_c_trabalho" style="min-width: 70%;"></span>
+            </div>
+            <hr style="border-top: 1px dashed #666; margin: 6px 0;" />
+            <div>
+              <strong>Pai do(a) aluno(a):</strong> <span class="contract-fill" id="out_a_pai" style="min-width: 70%;"></span>
+            </div>
+            <div>
+              <strong>Mãe do(a) aluno(a):</strong> <span class="contract-fill" id="out_a_mae" style="min-width: 69%;"></span>
+            </div>
+            <div>
+              <strong>Pais do(a) aluno(a):</strong>
+              (<span id="chk_casados" class="font-bold">&nbsp;&nbsp;</span>) Casados &nbsp;
+              (<span id="chk_separados" class="font-bold">&nbsp;&nbsp;</span>) Separados &nbsp;
+              (<span id="chk_divorciados" class="font-bold">&nbsp;&nbsp;</span>) Divorciados &nbsp;
+              (<span id="chk_outros" class="font-bold">&nbsp;&nbsp;</span>) Outros
+            </div>
+            <div>
+              <strong>Se divorciados, modalidade de guarda:</strong>
+              (<span id="chk_unilateral" class="font-bold">&nbsp;&nbsp;</span>) Unilateral &nbsp;
+              (<span id="chk_compartilhada" class="font-bold">&nbsp;&nbsp;</span>) Compartilhada
+            </div>
+            <hr style="border-top: 1px dashed #666; margin: 6px 0;" />
+            <div>
+              <strong>Nome do(a) aluno(a):</strong> <span class="contract-fill" id="out_a_nome" style="min-width: 52%;"></span>
+              <strong>Matrícula:</strong> <span class="contract-fill" id="out_a_matricula" style="min-width: 16%;"></span>
+            </div>
+            <div>
+              <strong>Série:</strong> <span class="contract-fill" id="out_a_serie" style="min-width: 48%;"></span>
+              <strong>Turno:</strong>
+              (<span id="chk_manha" class="font-bold">&nbsp;&nbsp;</span>) Manhã &nbsp;
+              (<span id="chk_tarde" class="font-bold">&nbsp;&nbsp;</span>) Tarde
+            </div>
+            <div>
+              <strong>Whatsapp / Telefones:</strong> <span class="contract-fill" id="out_a_fone_pais" style="min-width: 28%;"></span>
+              <strong>Outro Contato:</strong> <span class="contract-fill" id="out_a_outro_contato" style="min-width: 34%;"></span>
+            </div>
+            <div>
+              <strong>E-mail:</strong> <span class="contract-fill" id="out_a_email_pais" style="min-width: 40%;"></span>
+              <strong>Alergias:</strong> <span class="contract-fill" id="out_a_alergias" style="min-width: 38%;"></span>
+            </div>
+            <div>
+              <strong>Observações:</strong> <span class="contract-fill" id="out_a_observacoes" style="min-width: 78%;"></span>
+            </div>
+          </div>
+
+          <!-- DETALHAMENTO FINANCEIRO E FICHA FINANCEIRA -->
+          <div class="page-break-avoid" style="margin: 12px 0;">
+            <div style="font-weight: bold; text-decoration: underline; margin-bottom: 6px;">DETALHAMENTO FINANCEIRO:</div>
+            <table class="contract-table" style="width: 100%; margin-bottom: 10px; text-align: center;">
+              <thead>
+                <tr style="background-color: #f1f5f9;">
+                  <th style="width: 50%;">VALOR DO CONTRATO (ANUIDADE)</th>
+                  <th style="width: 50%;">QUANTIDADE DE PARCELAS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: bold; font-size: 11.5pt;">R$ <span id="out_f_anuidade">7.854,10</span></td>
+                  <td style="font-weight: bold; font-size: 11.5pt;">[ <span id="out_f_qtd_parcelas">12 parcelas</span> ]</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="font-weight: bold; text-align: center; margin-bottom: 4px;">FICHA FINANCEIRA</div>
+            <table class="contract-table" style="width: 100%; text-align: center;">
+              <thead>
+                <tr style="background-color: #f1f5f9;">
+                  <th style="width: 25%;">PARCELA</th>
+                  <th style="width: 37.5%;">VENCIMENTO</th>
+                  <th style="width: 37.5%;">VALOR DA PARCELA</th>
+                </tr>
+              </thead>
+              <tbody id="out_ficha_body">
+                <!-- Preenchido via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- TEXTO INTEGRAL DAS CLÁUSULAS (CAPÍTULOS I A XII - SEM NENHUMA REDUÇÃO) -->
+          <div class="chapter-title">CAPÍTULO I – DAS PARTES</div>
+          <p>
+            Pelo presente instrumento particular de CONTRATO DE PRESTAÇÃO DE SERVIÇOS EDUCACIONAIS, as partes acima, sendo a primeira denominada CONTRATADA ou ESCOLA, neste ato representada por seu representante legal nos termos de seu instrumento constitutivo; a segunda, CONTRATANTE; e, se houver, CONTRATANTE SOLIDÁRIO; e, em conjunto, simplesmente PARTES, ajustam e convencionam a celebração do presente Contrato, que se regerá pelas cláusulas e condições a seguir estipuladas:
+          </p>
+
+          <div class="chapter-title">CAPÍTULO II – DO OBJETO, DA PRESTAÇÃO DOS SERVIÇOS EDUCACIONAIS E DA AUTONOMIA PEDAGÓGICA</div>
+          <p><span class="clause-title">Cláusula 1ª -</span> A ESCOLA se obriga a ministrar ensino através de aulas e demais atividades escolares, devendo o plano de estudos, programas, currículo e calendário estarem em conformidade com o disposto na legislação em vigor e de acordo com o seu Regimento Escolar e Projeto Político Pedagógico, objeto do presente Contrato; obriga-se por sua vez o CONTRATANTE efetuar o pagamento das parcelas na forma adiante estipulada e a cumprir o disposto no presente contrato.</p>
+          <p><strong>§ 1º -</strong> A ESCOLA poderá prestar os serviços educacionais de forma presencial, não presencial ou híbrida, sempre de acordo com as normas regulatórias das autoridades educacionais da União, do Estado do Ceará e dos Municípios do Ceará, editadas em razão da ocorrência de qualquer fator externo que altere a normalidade do ensino. Quaisquer das formas acima adotadas serão consideradas como efetivo cumprimento do presente contrato pela ESCOLA.</p>
+          <p><strong>§ 2º -</strong> Desde que devidamente justificado ou por motivo de força maior, o Calendário Escolar poderá sofrer algumas alterações.</p>
+
+          <p><span class="clause-title">Cláusula 2ª -</span> As aulas serão ministradas nas salas de aula da ESCOLA ou em locais por ela indicados, tendo em vista a natureza do conteúdo e das técnicas pedagógicas que se fizerem necessárias.</p>
+
+          <p><span class="clause-title">Cláusula 3ª -</span> É de inteira e exclusiva responsabilidade da ESCOLA o planejamento e a prestação dos serviços de ensino, no que se refere à marcação de datas para avaliações de rendimento escolar, fixação de carga horária, designação de professores, orientação didático-pedagógica (inclusive a definição acerca do formato como as aulas serão ministradas: presencial, remota ou híbrida), além de outras providências que as atividades docentes exigirem, obedecendo ao seu exclusivo critério, sem ingerência do CONTRATANTE, conforme disposições do Regimento Escolar e Projeto Político Pedagógico da CONTRATADA.</p>
+
+          <p><span class="clause-title">Cláusula 4ª -</span> As aulas serão ministradas PRIORITARIAMENTE de forma presencial.</p>
+          <p><strong>§ 1º -</strong> No impedimento de ser presencial, a ESCOLA poderá também ministrar estas aulas de forma remota, respeitando a peculiaridade de cada faixa etária.</p>
+          <p><strong>§ 2º -</strong> Mesmo que não haja impedimento, a ESCOLA poderá utilizar o ensino híbrido, ou seja, permeado entre o presencial e o remoto.</p>
+          <p><strong>§ 3º -</strong> O ensino híbrido será aplicado quando for necessário para uma melhoria na qualidade da relação ensino-aprendizado, bem como o aproveitamento da tecnologia educacional.</p>
+          <p><strong>§ 4º -</strong> Na hipótese de o aluno comprovadamente ficar impedido de comparecer às aulas de forma presencial, a família deverá procurar a ESCOLA visando encontrar uma forma de contornar a dificuldade encontrada, desde que seja apresentada por escrito, justificativa mediante laudo ou relatório médico.</p>
+
+          <p><span class="clause-title">Cláusula 5ª -</span> Ao firmar o presente, o CONTRATANTE submete-se ao Projeto Político Pedagógico e ao Regimento Escolar, os quais declara conhecer, e cujo texto se encontra na secretaria da ESCOLA e às demais obrigações constantes na legislação aplicável à área de ensino e, ainda, às emanadas de outras fontes legais, desde que regulem supletivamente a matéria, inclusive o planejamento pedagógico adotado.</p>
+          <p><strong>§ 1º -</strong> Tendo em vista que antes de celebrar o presente contrato, o CONTRATANTE obteve acesso às informações sobre a prática pedagógica da ESCOLA bem como de seu funcionamento, o CONTRATANTE declara conhecer o Projeto Político Pedagógico e ao Regimento Escolar, cujo teor se encontra disponível à comunidade escolar na Secretaria da ESCOLA.</p>
+          <p><strong>§ 2º -</strong> Considerando a necessidade da efetiva participação da família no processo ensino-aprendizagem, o CONTRATANTE se compromete a comparecer à ESCOLA na data e horário indicados, toda vez que seja solicitado.</p>
+
+          <div class="chapter-title">CAPÍTULO III – DA MATRÍCULA</div>
+          <p><span class="clause-title">Cláusula 6ª -</span> A matrícula é considerada concluída formalmente quando:</p>
+          <p>a) as partes firmarem o presente CONTRATO DE PRESTAÇÃO DE SERVIÇOS EDUCACIONAIS, de forma impressa ou eletrônica, mediante assinatura do respectivo contrato, pelo qual manifestam sua concordância e adesão integral às cláusulas e condições deste instrumento;</p>
+          <p>b) o CONTRATANTE não esteja com restrições creditícias SERASA, SPC, Cartórios, ressalvado o direito da ESCOLA de exigir responsável financeiro idôneo ou garantias suficientes para a contratação;</p>
+          <p>c) o CONTRATANTE tiver efetuado o pagamento integral da primeira parcela da anuidade;</p>
+          <p>d) o CONTRATANTE tenha regularizado todas as pendências financeiras existentes perante a ESCOLA, na forma da Cláusula 8ª, §4°, deste Contrato, bem como entregue toda a documentação exigida pela ESCOLA, conforme Edital de Matrícula.</p>
+          <p><strong>§ 1º -</strong> Na hipótese de o Responsável Financeiro indicado não ter sido aprovado, será dado oportunidade para substituição por outro que atenda as exigências cadastrais e creditícias.</p>
+          <p><strong>§ 2º -</strong> O recebimento de parte da documentação não significa a conclusão formal da matrícula, que só ocorrerá em definitivo com a entrega de toda a documentação exigida.</p>
+          <p><strong>§ 3º -</strong> Por força da Lei nº 16.929/19, a não apresentação do Cartão de Vacina não impossibilitará a matrícula, porém a situação deverá ser regularizada no prazo máximo de 30 (trinta) dias, sob pena de a ESCOLA comunicar imediatamente a situação irregular ao Conselho Tutelar e ao Ministério Público.</p>
+          <p><strong>§ 4º -</strong> Alunos novatos deverão entregar, além do referido requerimento, a ficha individual preenchida, o Contrato de Prestação de Serviços Educacionais devidamente assinado; histórico escolar (aluno novato a partir do Ensino Fundamental); cópia da certidão de nascimento; cópia da carteira de vacinação; cópia de decisão judicial para regime de guarda (quando houver); Laudo Médico para casos de alergia; 4 (quatro) fotografias 3x4; cópia da identidade, do CPF e do comprovante de endereço do CONTRATANTE.</p>
+
+          <p><span class="clause-title">Cláusula 7ª -</span> Para a efetivação da matrícula, será observada a disponibilidade de vagas, por turma, série/ano, na forma prevista no Edital de Matrículas e Regimento Escolar da CONTRATADA.</p>
+          <p><strong>§ 1º -</strong> Obriga-se o CONTRATANTE a fazer com que o aluno cumpra o Regimento Escolar, o Calendário Escolar e os horários estabelecidos pela ESCOLA, assumindo total responsabilidade pelos problemas advindos da não observância destes.</p>
+          <p><strong>§ 2º -</strong> A ESCOLA respeitará, rigorosamente, a legislação no que concerne à faixa etária dos alunos, observando a regulamentação do corte etário para matrícula na Educação Infantil e no Ensino Fundamental, respectivamente, aos 4 (quatro) e aos 6 (seis) anos de idade completos até 31 de março do respectivo ano letivo, conforme estabelecido pelo Conselho Nacional e Estadual de Educação, em suas resoluções e pareceres.</p>
+
+          <div class="chapter-title">CAPÍTULO IV – DOS ASPECTOS FINANCEIROS</div>
+          <p><span class="clause-title">Cláusula 8ª -</span> Como contraprestação pelos serviços educacionais referentes ao ano letivo de 2027, objeto deste contrato, o CONTRATANTE pagará à ESCOLA a anuidade escolar nos valores, condições, quantidade de parcelas e respectivas datas de vencimento constantes da FICHA FINANCEIRA acima.</p>
+          <p><strong>§ 1º -</strong> Em caso de matrícula realizada após o início do ano letivo, as condições financeiras aplicáveis, inclusive valores, quantidade de parcelas e respectivas datas de vencimento, serão aquelas estabelecidas na FICHA FINANCEIRA, podendo as parcelas eventualmente vencidas ser pagas no ato da contratação ou ajustadas entre as partes na forma nela indicada.</p>
+          <p><strong>§ 2º -</strong> A eventual concessão de descontos, bolsas, benefícios financeiros ou outras condições promocionais observará a Política de Descontos da ESCOLA, disponível para consulta na Secretaria da Instituição, a qual passa a integrar o presente Contrato para todos os fins.</p>
+          <p><strong>§ 3º -</strong> A matrícula realizada antes do final do ano letivo contratado será cancelada em caso de reprovação do aluno, dando-se a ele preferência de 15 dias corridos após a reprovação para matricular-se na mesma série ou ano.</p>
+          <p><strong>§ 4º -</strong> A efetivação da matrícula para o ano letivo subsequente fica condicionada à inexistência de pendências financeiras perante a ESCOLA, abrangendo não apenas as obrigações relativas ao ano letivo imediatamente anterior, mas também quaisquer débitos oriundos de exercícios anteriores, inclusive aqueles objeto de renegociação, parcelamento ou confissão de dívida que se encontrem inadimplidos. A existência de qualquer pendência financeira impedirá a consolidação da matrícula até sua integral regularização, observadas as disposições da legislação vigente.</p>
+          <p><strong>§ 5º -</strong> Em caso de óbito do responsável financeiro, a família terá o prazo de 30 (trinta) dias para indicar novo responsável financeiro, que deverá formalizar sua assunção das obrigações contratuais mediante assinatura do respectivo instrumento de alteração cadastral e financeira adotado pela ESCOLA.</p>
+          <p><strong>§ 6º -</strong> Em caso de pagamento efetuado com cheque, o mesmo será recebido em caráter pró-solvendo, somente ficando quitado o compromisso após a devida compensação do cheque.</p>
+          <p><strong>§ 7º -</strong> A eventual aprovação ou ingresso do(a) aluno(a) em curso de ensino superior, por qualquer modalidade de seleção ou admissão, antes do encerramento do ano letivo, não isenta o CONTRATANTE do cumprimento integral das obrigações assumidas neste Contrato, especialmente quanto ao pagamento da anuidade escolar pactuada. A expedição do certificado de conclusão, histórico escolar, declaração de conclusão ou qualquer outro documento que possibilite o prosseguimento dos estudos no ensino superior pressupõe o cumprimento, pela ESCOLA, do objeto deste Contrato, consistente na prestação dos serviços educacionais necessários à conclusão da etapa de ensino correspondente. Dessa forma, tendo sido atingida a finalidade contratual e disponibilizada toda a estrutura pedagógica, administrativa e educacional necessária ao desenvolvimento do aluno durante o ano letivo, não é razoável que o CONTRATANTE deixe de cumprir a contraprestação financeira ajustada. A eventual ausência voluntária do(a) aluno(a) às atividades escolares após seu ingresso no ensino superior não caracteriza hipótese de rescisão contratual, redução proporcional da anuidade ou suspensão das cobranças, permanecendo devidas todas as obrigações financeiras assumidas, em razão da natureza anual da contratação e do efetivo cumprimento do objeto contratual pela ESCOLA.</p>
+          <p><strong>§ 8º -</strong> Não fazem parte da anuidade o fornecimento de farda, livros, apostilas, agendas e todo o material de uso individual, que poderão ser adquiridos em estabelecimentos que forneçam tais produtos.</p>
+          <p><strong>§ 9º -</strong> No caso de o fornecimento ser exclusivo em estabelecimento da ESCOLA, fica o CONTRATANTE consciente, e tem o seu consentimento.</p>
+
+          <p><span class="clause-title">Cláusula 9ª -</span> Os valores previstos nas demais atividades, inclusive extracurriculares, serão fixados, caso a caso, pela ESCOLA. Não estão incluídos neste Contrato os custos concernentes à identidade estudantil, expedição da segunda via de documentos, inclusive declarações, excursões, festas e eventos comemorativos com custos adicionais, atividades extracurriculares, cujas cobranças serão feitas caso a caso.</p>
+          <p><strong>§ 1º -</strong> Caso a ESCOLA adote o cartão de acesso do aluno à ESCOLA que computa a presença, será disponibilizado um cartão de acesso pelo estabelecimento escolar, logo após a matrícula; caso a família solicite a 2ª via, esta terá um custo adicional que deverá ser pago pelo pai e/ou responsável.</p>
+          <p><strong>§ 2º -</strong> Nas Escolinhas de Esportes ou Artes, há situações em que o serviço é terceirizado para profissionais competentes e há situações em que os serviços serão oferecidos pelos profissionais da ESCOLA, mas em ambos os casos, a ESCOLA primará pela qualidade do serviço e do relacionamento entre aluno e família.</p>
+          <p><strong>§ 3º -</strong> Não estão incluídos neste Contrato os danos materiais que o aluno, dolosa ou culposamente, causar à ESCOLA.</p>
+          <p><strong>§ 4º -</strong> O encerramento da prestação diária dos serviços educacionais ocorrerá ao término da última aula, atividade extraclasse, avaliação ou outra atividade regularmente programada. A responsabilidade pela guarda do aluno, contudo, permanecerá enquanto este estiver nas dependências da ESCOLA, encerrando-se com sua efetiva saída, observados os procedimentos de segurança, entrega e retirada previstos neste Contrato e nas normas internas da Instituição. Os serviços de tempo integral, acompanhamento de tarefas, reforço escolar ou permanência contratada além do horário regular serão objeto de contratação específica. Na hipótese de o responsável ou pessoa previamente autorizada deixar de comparecer para a retirada do aluno, ou se recusar injustificadamente a fazê-lo após regular comunicação da ESCOLA, esta envidará esforços para localizar os responsáveis cadastrados e, persistindo a situação de abandono ou risco à integridade física ou emocional do estudante, poderá acionar o Conselho Tutelar, os órgãos de segurança pública ou outras autoridades competentes, adotando as medidas necessárias à proteção da criança ou do adolescente, sem prejuízo da responsabilização dos responsáveis pelos fatos ocorridos.</p>
+
+          <p><span class="clause-title">Cláusula 10ª -</span> As partes se comprometem a manter o equilíbrio econômico-financeiro do Contrato, procedendo durante o período de sua vigência os ajustes necessários para remunerar adequadamente os serviços educacionais, em caso de haver qualquer modificação da política salarial ou econômica do Governo que crie reflexos que alterem o equilíbrio econômico-financeiro da ESCOLA.</p>
+
+          <p><span class="clause-title">Cláusula 11ª -</span> Em caso de falta de pagamento das parcelas no vencimento, o valor será acrescido de multa de 2% (dois por cento), juros de mora de 2% (dois por cento) ao mês e correção monetária, conforme o artigo 395 e 406 do Código Civil, calculada de acordo com critério adotado pelo mercado financeiro para cobrança de valores, até o dia da efetivação do pagamento, além de honorários advocatícios, custas judiciais, quando a cobrança se efetivar por profissionais ou empresas especializadas.</p>
+          <p><strong>§ 1º -</strong> As datas de vencimento das parcelas serão aquelas constantes da FICHA FINANCEIRA.</p>
+          <p><strong>§ 2º -</strong> O não comparecimento do aluno aos atos escolares ora contratados não exime o pagamento, tendo em vista a disponibilidade do serviço colocado ao CONTRATANTE.</p>
+          <p><strong>§ 3º -</strong> A suspensão ou interrupção unilateral dos pagamentos não configura, por si só, rescisão do presente Contrato, a qual dependerá de comunicação expressa e escrita do CONTRATANTE à ESCOLA. A existência de parcelas vencidas ou de quaisquer outros débitos não impedirá a formalização da rescisão, permanecendo, contudo, integralmente exigíveis as obrigações financeiras constituídas até a data em que ela produzir seus efeitos, bem como aquelas decorrentes das demais disposições deste Contrato.</p>
+          <p><strong>§ 4º -</strong> Não será causa para revisão das parcelas da anuidade eventual dificuldade financeira do CONTRATANTE, mesmo causada por caso fortuito ou força maior.</p>
+          <p><strong>§ 5º -</strong> Fica desde já estabelecido que o recebimento das mensalidades fora do prazo, sem o total ou parcial acréscimo moratório (e de outros encargos fora do prazo fixado), constituirá ato de mera tolerância, do qual não se poderá inferir novação do ajustado.</p>
+          <p><strong>§ 6º -</strong> Em caso de inadimplência no pagamento de qualquer das parcelas previstas na Cláusula 8ª e seus parágrafos por mais de 90 (noventa) dias, a ESCOLA poderá adotar as seguintes providências: I – encaminhamento do débito ao Serviço de Cadastro de Consumidores Inadimplentes e/ou cartório de protesto de títulos, ficando o CONTRATANTE obrigado pelo pagamento das custas do protesto; II – encaminhamento para escritório especializado em cobrança judicial e extrajudicial.</p>
+          <p><strong>§ 7º -</strong> No caso de descumprimento de qualquer cláusula prevista no presente contrato, a parte faltosa ficará responsável pelo pagamento de honorários advocatícios àquela que não deu causa ao descumprimento (art. 51, XII, do Código de Defesa do Consumidor). Se a cobrança for administrativa, será cobrado o valor de 10% (dez por cento) sobre o valor total do débito e de 20% (vinte por cento), se judicial.</p>
+          <p><strong>§ 8º -</strong> A inadimplência de qualquer obrigação contida neste instrumento assegura à parte inocente o direito de não mais contratar com a parte infratora os serviços educacionais, principal e especialmente no que se refere ao período seguinte ao término da vigência deste contrato. Igualmente, poderá a ESCOLA recusar a renovação da matrícula em razão de norma prevista no Regimento Escolar ou por motivo de ordem disciplinar, didático-pedagógica ou outro que não recomende a permanência do aluno em virtude de incompatibilidade ou prejuízo a ele, colegas, à comunidade escolar ou ao processo educativo. De igual forma, a ESCOLA poderá também recusar a renovação da matrícula se ocorrer qualquer situação causada pelos responsáveis ou pela família do(a) aluno(a) que torne impraticável o relacionamento saudável que deve existir entre as partes integrantes da comunidade escolar. Essa medida será adotada apenas nos casos em que fique comprovado, por meio de registros pedagógicos e administrativos, o prejuízo direto e relevante ao processo educacional, à convivência comunitária ou ao bem-estar do(a) aluno(a) e da coletividade escolar.</p>
+
+          <div class="chapter-title">CAPÍTULO V – DA RESCISÃO, DA RENOVAÇÃO E DA DESISTÊNCIA CONTRATUAL</div>
+          <p><span class="clause-title">Cláusula 12ª -</span> O presente Contrato tem duração até o final do período letivo contratado e poderá ser rescindido nas seguintes hipóteses:</p>
+          <p>a) Pelo CONTRATANTE: I - por desistência formal; II - por transferência formal.</p>
+          <p>b) Pela ESCOLA: por desligamento nos termos do Regimento Escolar.</p>
+          <p>c) Por qualquer das partes, no caso de situações que provoquem grave desequilíbrio na relação pactuada, advinda de fatores imprevisíveis, e para os quais os CONTRATANTES não contribuíram direta ou indiretamente.</p>
+          <p><strong>§ 1º -</strong> Em todos os casos, fica o CONTRATANTE obrigado a pagar o valor da parcela do mês em que ocorrer o evento, além de outros débitos eventualmente existentes.</p>
+          <p><strong>§ 2º -</strong> O CONTRATANTE poderá rescindir o presente instrumento, mediante aviso prévio à ESCOLA, por escrito, com antecedência mínima de 30 dias, sendo devida a parcela do mês referente ao aviso prévio, observadas as consequências previstas nos §§ 6º e 7º desta Cláusula, quando aplicáveis.</p>
+          <p><strong>§ 3º -</strong> O presente contrato poderá ser rescindido por iniciativa da ESCOLA, antes do seu término, com o consequente cancelamento da matrícula e expedição de transferência, caso o aluno cometa infração disciplinar que justifique, nos termos do Regimento Escolar, seu desligamento da ESCOLA ou por motivo que incompatibilize a permanência do aluno ou a torne prejudicial a ele, aos colegas, à coletividade e à comunidade escolar ou ao processo educativo, em todo caso assegurado amplo direito de defesa.</p>
+          <p><strong>§ 4º -</strong> A ESCOLA também poderá rescindir o presente contrato antecipadamente, caso ocorra qualquer situação causada pelos responsáveis ou pela família do(a) aluno(a) que torne impraticável o relacionamento saudável que deve existir entre as partes integrantes da comunidade escolar, tendo em vista a importância do elo entre família e ESCOLA para que a Proposta Pedagógica e a boa educação aconteçam com sucesso e em virtude de já estar comprovado e ser ponto pacífico entre os especialistas de educação, que é impossível se fazer uma boa educação sem um relacionamento harmonioso entre ESCOLA e família.</p>
+          <p><strong>§ 5º -</strong> Quando o CONTRATANTE for diferente do pai, mãe, tutor ou detentor da guarda, a rescisão contratual ou o pedido de transferência deve sempre ser solicitado à ESCOLA em conjunto, preservando e garantindo, assim, a tranquilidade educacional e a estabilidade emocional do aluno, bem como o seu relacionamento familiar. Também, na hipótese de pais separados, o pedido de transferência do aluno deverá, preferencialmente, ser solicitado em conjunto.</p>
+          <p><strong>§ 6º -</strong> Na hipótese de a desistência ser formalizada antes do período de 30 (trinta) dias que antecede o início das aulas, o CONTRATANTE terá direito à devolução integral dos valores pagos. Caso a desistência seja formalizada durante os 30 (trinta) dias imediatamente anteriores ao início das aulas, a devolução corresponderá a 25% (vinte e cinco por cento) dos valores pagos, em razão dos gastos administrativos e pedagógicos decorrentes da efetivação da matrícula e da preparação do ano letivo. Iniciadas as aulas, não haverá devolução de quaisquer valores pagos, aplicando-se exclusivamente as regras de rescisão previstas no § 7º desta Cláusula.</p>
+          <p><strong>§ 7º -</strong> No caso de desistência do CONTRATANTE manifestada por escrito após o início das aulas, a rescisão produzirá efeitos 30 (trinta) dias corridos após o protocolo do pedido, período correspondente ao aviso prévio contratual. Até a data da efetiva rescisão, permanecerão devidas as parcelas vencidas e aquelas que vencerem durante o período do aviso prévio, independentemente da frequência do aluno, não se tratando de multa contratual, mas da contraprestação pelos serviços educacionais disponibilizados pela ESCOLA.</p>
+
+          <div class="chapter-title">CAPÍTULO VI – DA GUARDA, DA FAMÍLIA E DAS RELAÇÕES PARENTAIS</div>
+          <p><span class="clause-title">Cláusula 13ª -</span> O CONTRATANTE não poderá eximir-se do pagamento das obrigações financeiras assumidas neste Contrato em razão de separação, divórcio, dissolução de união estável, alteração da modalidade de guarda, exercício do poder familiar ou qualquer ajuste firmado entre os responsáveis, ainda que exista decisão judicial atribuindo a terceiro a responsabilidade pelo pagamento das despesas escolares.</p>
+          <p><strong>§ 1º -</strong> O CONTRATANTE obriga-se a informar à ESCOLA, no ato da matrícula, a modalidade de guarda do(a) aluno(a) (unilateral ou compartilhada), bem como eventual limitação ao exercício do poder familiar, medidas protetivas, restrições de convivência ou qualquer decisão judicial ou extrajudicial que possa repercutir na rotina escolar. Caso haja mudança no decorrer da vigência do presente Contrato, o CONTRATANTE terá o prazo de 05 (cinco) dias úteis, contados da ciência da decisão ou da alteração, para comunicar formalmente a ESCOLA, apresentando a documentação pertinente, ficando a Instituição isenta de qualquer responsabilidade pelo descumprimento desta obrigação.</p>
+          <p><strong>§ 2º -</strong> Se exigido pelo pai ou pela mãe do(a) aluno(a), independentemente do regime de guarda, a ESCOLA prestará informações pedagógicas a qualquer dos genitores sobre o filho, inclusive a respeito do presente Contrato e de seu cumprimento, especialmente quanto aos aspectos financeiros, ressalvadas as hipóteses de impedimento decorrentes de decisão judicial, medida protetiva ou determinação expedida por autoridade competente regularmente comunicada à Instituição.</p>
+          <p><strong>§ 3º -</strong> A ESCOLA somente ficará obrigada ao cumprimento de decisões judiciais, medidas protetivas, termos de guarda, acordos homologados judicialmente ou determinações expedidas por autoridades competentes após sua ciência formal, por meio idôneo, não podendo ser responsabilizada por atos praticados anteriormente ao recebimento oficial da respectiva determinação.</p>
+          <p><strong>§ 4º -</strong> Sempre que a determinação dirigida especificamente à ESCOLA apresentar dúvida objetiva quanto ao seu alcance, forma de cumprimento ou compatibilidade com a rotina escolar, poderá a Instituição solicitar esclarecimentos ou orientações à autoridade competente antes de sua implementação, sem que tal providência caracterize descumprimento da decisão.</p>
+
+          <p><span class="clause-title">Cláusula 14ª -</span> Fica estabelecido que, ainda que a guarda da criança não seja compartilhada, o genitor que não detenha a residência habitual do(a) aluno(a) não está afastado de sua educação, devendo participar ativamente de seu desenvolvimento, observadas as limitações eventualmente impostas por decisão judicial ou por autoridade competente.</p>
+          <p><strong>§ 1º -</strong> A ESCOLA manterá postura de neutralidade em relação aos conflitos familiares envolvendo pais, responsáveis ou terceiros, não lhe competindo decidir controvérsias relativas à guarda, convivência, visitas ou exercício do poder familiar, limitando sua atuação ao cumprimento da legislação vigente, das determinações regularmente comunicadas e à preservação do melhor interesse da criança e do adolescente.</p>
+          <p><strong>§ 2º -</strong> Em caso de discordâncias entre os pais ou responsáveis quanto às atividades pertinentes ao respectivo aluno, a ESCOLA poderá atuar como facilitadora do diálogo entre as partes, sempre buscando preservar o melhor interesse da criança e do adolescente, a continuidade do processo educacional, a segurança da comunidade escolar e a rotina pedagógica, sem substituir a competência das autoridades responsáveis pela solução do conflito.</p>
+          <p><strong>§ 3º -</strong> Para preservação da rotina pedagógica, do desenvolvimento do processo de aprendizagem e da igualdade de tratamento entre todos os alunos, não será permitida a interrupção das atividades escolares por pais, responsáveis ou familiares durante o período letivo, inclusive mediante chamadas telefônicas, chamadas de vídeo, videoconferências, visitas às salas de aula, retirada temporária do aluno das atividades ou qualquer outra forma de contato que comprometa a normalidade das atividades educacionais, ressalvadas situações excepcionais previamente autorizadas pela Direção da ESCOLA ou casos de urgência devidamente justificados.</p>
+          <p><strong>§ 4º -</strong> A entrada e a saída do(a) aluno(a) observarão os protocolos internos de segurança da ESCOLA. Para fins de retirada do estudante, somente serão autorizadas as pessoas previamente cadastradas junto à Instituição.</p>
+          <p><strong>§ 5º -</strong> Nos casos de pais separados, divorciados, em dissolução de união estável ou envolvidos em discussão judicial ou extrajudicial acerca da guarda ou da convivência do(a) aluno(a), caberá ao responsável que detenha a residência habitual da criança ou adolescente indicar, por escrito, as pessoas autorizadas à sua retirada, observadas as limitações decorrentes de eventual decisão judicial regularmente comunicada à ESCOLA. A adoção desse procedimento possui natureza exclusivamente administrativa e preventiva, destinada à preservação da rotina habitual, da integridade e da segurança do(a) aluno(a), não representando manifestação da ESCOLA acerca do exercício da guarda, da convivência familiar ou do poder familiar.</p>
+          <p><strong>§ 6º -</strong> Havendo divergência entre os responsáveis quanto às pessoas autorizadas à retirada do(a) aluno(a) ou quanto à alteração da rotina escolar, a ESCOLA manterá os procedimentos anteriormente adotados até que haja consenso formal entre os responsáveis ou determinação da autoridade competente regularmente comunicada à Instituição, sempre priorizando a segurança do estudante, a estabilidade de sua rotina escolar e o seu melhor interesse. Na existência de circunstâncias concretas que indiquem risco à integridade física ou emocional do(a) aluno(a), tentativa de retirada não autorizada, conflito entre responsáveis nas dependências escolares ou qualquer situação que possa comprometer sua segurança, a ESCOLA poderá impedir temporariamente a retirada e acionar os responsáveis cadastrados e, quando necessário, as autoridades competentes.</p>
+          <p><strong>§ 7º -</strong> As disposições desta cláusula têm por finalidade exclusiva preservar a segurança física e emocional do(a) aluno(a), a continuidade do processo educacional e a organização da rotina escolar, não representando qualquer manifestação da ESCOLA acerca de direitos de guarda, convivência ou exercício do poder familiar, matérias cuja definição compete exclusivamente aos responsáveis e às autoridades competentes.</p>
+
+          <div class="chapter-title">CAPÍTULO VII – DO REGIMENTO ESCOLAR, DA CONVIVÊNCIA E DA DISCIPLINA</div>
+          <p><span class="clause-title">Cláusula 15ª -</span> O CONTRATANTE declara conhecer e estar sujeito às normas do Regimento Escolar, o qual será disponibilizado ao CONTRATANTE quando solicitado, na secretaria da ESCOLA, sendo que as suas determinações integram o presente instrumento para aplicação subsidiária e em relação aos casos omissos. O CONTRATANTE e o aluno declaram ainda conhecer o Projeto Político Pedagógico da ESCOLA e respeitar as normas de segurança da ESCOLA, inclusive os critérios de ingresso em suas dependências e de instalação de câmeras de filmagem, visando proteger os alunos, familiares e profissionais da ESCOLA.</p>
+          <p><strong>Parágrafo único -</strong> Por razões pedagógicas ou disciplinares, a ESCOLA poderá, a qualquer tempo e independentemente de anuência dos pais ou CONTRATANTE, transferir o aluno para outra turma de mesma série/mesmo ano e turno, no mesmo endereço.</p>
+
+          <p><span class="clause-title">Cláusula 16ª -</span> É de inteira e exclusiva responsabilidade do ALUNO, ou responsável legal ou financeiro, o conteúdo inserido ou disponibilizado por estes em sites de relacionamento, tais como blogs, X (antigo Twitter), Facebook, YouTube, WhatsApp, Instagram, TikTok, dentre outros similares, bem como transmissões via e-mail ou mensagens instantâneas, não havendo ingerência da ESCOLA, por se tratar de instrumentos de propriedade exclusiva de seus idealizadores, posto que esta instituição de ensino não controla o conteúdo disponibilizado em tais serviços.</p>
+          <p><strong>§ 1º -</strong> O CONTRATANTE declara estar ciente de que lhe compete a tarefa de exercer o acompanhamento, orientação e fiscalização da participação do aluno nas referidas plataformas, inclusive quanto às condutas que possam gerar danos a terceiros, sejam eles do ambiente escolar ou fora dele.</p>
+          <p><strong>§ 2º -</strong> O CONTRATANTE, o aluno e o responsável legal estão cientes e concordam que, mesmo sendo os conteúdos publicados de sua inteira responsabilidade, a ESCOLA reserva-se o direito de adotar medidas pedagógicas, disciplinares e/ou administrativas, caso identifique que tais condutas extrapolam o ambiente virtual e impactem negativamente o convívio escolar, especialmente nas hipóteses de cyberbullying, discriminação, incitação à violência ou quaisquer práticas ofensivas.</p>
+          <p><strong>§ 3º -</strong> A ESCOLA, em cumprimento à legislação vigente (Leis nº 13.185/2015 e 14.811/2024), compromete-se a desenvolver ações preventivas, informativas e educativas voltadas à promoção de uma cultura de paz, respeito e segurança no ambiente escolar e digital, devendo, contudo, contar com o apoio da família para a efetiva vigilância e responsabilização dos atos praticados fora dos limites institucionais.</p>
+          <p><strong>§ 4º -</strong> É de inteira responsabilidade do CONTRATANTE o transporte de alunos feito por aplicativos, estando a ESCOLA e seus funcionários não autorizados a solicitar veículos por telefones pessoais.</p>
+
+          <p><span class="clause-title">Cláusula 17ª -</span> Em conformidade com a Lei Federal nº 15.100/2025, é vedado aos alunos o uso de aparelhos eletrônicos pessoais, tais como celulares, tablets, smartwatches, iPods e similares, durante o horário escolar, inclusive em sala de aula, intervalos, recreios e demais espaços da unidade de ensino. A exceção a essa vedação se limita aos casos expressamente previstos na legislação, como: a) situações de emergência; b) necessidade de acessibilidade, inclusão ou saúde do aluno, devidamente comprovadas; c) garantia de direitos fundamentais.</p>
+          <p><strong>§ 1º -</strong> A ESCOLA poderá regulamentar internamente, por meio de seu Regimento Escolar, os procedimentos de guarda, recolhimento e devolução de aparelhos eletrônicos em caso de descumprimento, preservando os direitos do aluno e garantindo a ordem institucional.</p>
+          <p><strong>§ 2º -</strong> O descumprimento das regras sobre o uso de eletrônicos poderá ensejar a aplicação de medidas disciplinares, conforme o Regimento Escolar e as diretrizes da Instituição de Ensino.</p>
+
+          <p><span class="clause-title">Cláusula 18ª -</span> A responsabilidade pela guarda e cuidado de objetos de uso pessoal é exclusivamente do aluno, cabendo a ele, se for maior de idade, ou aos pais ou responsáveis, o zelo necessário, orientando o aluno sobre o correto modo de proceder, inclusive evitando levar para a ESCOLA os objetos por ela tidos como não permitidos nos seus recintos.</p>
+
+          <p><span class="clause-title">Cláusula 19ª -</span> O CONTRATANTE está ciente da obrigatoriedade do uso completo do uniforme escolar por parte do aluno, bem como da aquisição de todo material escolar exigido, assumindo inteira responsabilidade por qualquer fato que venha a prejudicar o aluno pelo descumprimento dessa obrigação.</p>
+          <p><strong>Parágrafo único -</strong> Não será aceita a utilização de cópias piratas ou fotocópias desautorizadas de material escolar, livro ou apostila, conforme preceitua o art. 29, inciso I, da Lei nº 9.610/1998 (Lei de Direito Autoral).</p>
+
+          <div class="chapter-title">CAPÍTULO VIII – DA EDUCAÇÃO INCLUSIVA</div>
+          <p><span class="clause-title">Cláusula 20ª -</span> A ESCOLA reafirma seu compromisso com a educação inclusiva, assegurando aos estudantes público-alvo da educação especial assim entendidos os estudantes com deficiência, com transtorno do espectro autista e com altas habilidades ou superdotação, nos termos do Decreto nº 12.686/2025, com as alterações promovidas pelo Decreto nº 12.773/2025 e observada a regulamentação expedida pelo Ministério da Educação o acesso, a permanência, a participação e a aprendizagem em condições de igualdade de oportunidades, sem qualquer cobrança adicional em razão dessa condição, conforme o art. 28 da Lei nº 13.146/2015.</p>
+          <p><strong>§ 1º -</strong> O CONTRATANTE obriga-se a informar à ESCOLA, no ato da matrícula ou tão logo tenha ciência, que o aluno é pessoa com deficiência, possui transtorno do espectro autista, altas habilidades/superdotação ou qualquer outra necessidade educacional específica, comprometendo-se a fornecer, sempre que disponíveis, o diagnóstico ou relatório emitido por profissional qualificado, em razão da relevância desses documentos para o planejamento do trabalho escolar.</p>
+          <p><strong>§ 2º -</strong> A oferta do Atendimento Educacional Especializado e das demais medidas de apoio previstas neste capítulo não ficará condicionada à apresentação de diagnóstico, laudo, relatório médico ou qualquer outro documento emitido por profissional de saúde, nos termos do art. 11, § 7º, do Decreto nº 12.686/2025, ficando a exigência de tais documentos limitada às hipóteses em que se mostrem efetivamente necessários ao aprimoramento das estratégias pedagógicas e de apoio já em curso.</p>
+          <p><strong>§ 3º -</strong> Caso o conhecimento acerca de o aluno possuir necessidades educacionais específicas venha a ocorrer somente após a assinatura deste contrato seja por iniciativa da ESCOLA, seja por iniciativa do CONTRATANTE —, a ESCOLA poderá solicitar ao responsável, com vistas ao bem-estar do aluno, o fornecimento de relatórios de acompanhamento médico, terapêutico ou pedagógico, sem que tal solicitação represente qualquer desabono ou descrédito do aluno perante a comunidade escolar.</p>
+
+          <p><span class="clause-title">Cláusula 21ª -</span> Nos termos dos arts. 206, II e III, e 209 da Constituição Federal, e dos arts. 3º, 12 e 13 da Lei nº 9.394/1996 (LDB), é assegurada à ESCOLA autonomia pedagógica para definir, de acordo com o seu Projeto Político-Pedagógico, sua metodologia de ensino e sua equipe técnica e multiprofissional, quais estratégias, recursos, adaptações e formas de organização escolar são mais adequados ao desenvolvimento de cada estudante, observadas as necessidades educacionais específicas identificadas, a legislação vigente e as diretrizes da Política Nacional de Educação Especial Inclusiva instituída pelo Decreto nº 12.686/2025.</p>
+          <p><strong>Parágrafo único -</strong> A autonomia pedagógica referida no caput não afasta o dever da ESCOLA de garantir o direito subjetivo do estudante ao Atendimento Educacional Especializado e às adaptações razoáveis cabíveis, cabendo à equipe pedagógica e multiprofissional da ESCOLA a definição técnica dos meios, métodos e recursos didáticos empregados para tanto, resguardado, sempre, o diálogo com a família, sem prejuízo da elaboração, revisão e acompanhamento dos instrumentos pedagógicos individualizados previstos na legislação educacional vigente.</p>
+
+          <p><span class="clause-title">Cláusula 22ª -</span> A ESCOLA e o CONTRATANTE comprometem-se a atuar em regime de cooperação e corresponsabilidade, com o objetivo comum de assegurar o pleno desenvolvimento acadêmico e social do aluno, competindo-lhes: I – compartilhar, reciprocamente, as informações pedagógicas, comportamentais e de saúde relevantes ao processo de ensino-aprendizagem, resguardado o sigilo e observados os princípios e as bases legais de tratamento de dados pessoais sensíveis previstos no art. 11 da Lei nº 13.709/2018 (LGPD), com atenção especial às cautelas do art. 14 da referida Lei quando o tratamento envolver dados de crianças e adolescentes; II – articular-se, quando necessário, com profissionais de saúde, terapeutas e demais especialistas que acompanhem o aluno fora do ambiente escolar, com o consentimento e a participação da família; III - atuar de forma integrada com a rede de proteção social, quando aplicável, nos termos do art. 6º, VII, e do art. 11, § 4º, do Decreto nº 12.686/2025.</p>
+          <p><strong>§ 1º -</strong> É dever do CONTRATANTE manter permanentemente atualizadas junto à ESCOLA as informações médicas, terapêuticas e pedagógicas relativas ao aluno, comunicando, em prazo razoável, qualquer alteração de diagnóstico, tratamento, medicação ou orientação profissional que possa impactar a rotina e o processo de aprendizagem escolar.</p>
+          <p><strong>§ 2º -</strong> A omissão injustificada do CONTRATANTE quanto ao dever de informar e atualizar dados relevantes à saúde e ao desenvolvimento pedagógico do aluno, quando comprovadamente prejudicial ao próprio estudante, poderá ser comunicada, se for o caso, ao Conselho Tutelar, sem prejuízo das demais medidas cabíveis, resguardado o direito de manifestação prévia do CONTRATANTE.</p>
+
+          <p><span class="clause-title">Cláusula 23ª -</span> Identificada a necessidade de apoio educacional especializado, a ESCOLA realizará o Estudo de Caso, com a participação do estudante, dos familiares responsáveis pelo cuidado cotidiano e, quando necessário, dos profissionais que compõem a rede de proteção social ou acompanham o estudante, observadas as disposições do Decreto nº 12.686/2025 e demais normas aplicáveis. O Estudo de Caso constitui etapa inicial necessária para identificação das necessidades educacionais específicas do estudante e para definição das estratégias, recursos de acessibilidade e apoios necessários ao seu desenvolvimento educacional.</p>
+          <p><strong>§ 1º -</strong> O resultado do Estudo de Caso fundamentará a elaboração, implementação, acompanhamento e revisão do Plano de Atendimento Educacional Especializado (PAEE) e do Plano Educacional Individualizado (PEI), documentos individualizados de natureza pedagógica, com atualização contínua, observadas as disposições da legislação vigente.</p>
+          <p><strong>§ 2º -</strong> O PAEE e o PEI orientarão o trabalho pedagógico desenvolvido em sala de aula comum, no âmbito do Atendimento Educacional Especializado (AEE), nas atividades colaborativas da comunidade escolar e nas ações de articulação intersetorial, sendo periodicamente revisados conforme a evolução do estudante, preservada a autonomia técnico-pedagógica da ESCOLA para definição das metodologias, estratégias de ensino, recursos educacionais e adaptações pedagógicas cabíveis.</p>
+
+          <p><span class="clause-title">Cláusula 24ª -</span> A ESCOLA adotará as adaptações razoáveis que se mostrarem necessárias e apropriadas, nos termos do art. 3º, VI, da Lei nº 13.146/2015 e do art. 3º, V, do Decreto nº 12.686/2025, para assegurar o exercício, em igualdade de condições, dos direitos educacionais do aluno, desde que tais adaptações não acarretem ônus desproporcional ou indevido, ressalvadas as medidas e os serviços cuja oferta seja expressamente imposta às instituições privadas de ensino pela legislação vigente, nem descaracterizem o projeto pedagógico da instituição.</p>
+          <p><strong>Parágrafo único -</strong> A avaliação da necessidade específica do estudante, quando exigível, será biopsicossocial, podendo ser subsidiada por avaliação multiprofissional e interdisciplinar, cabendo à ESCOLA, no exercício de sua autonomia pedagógica, a análise técnica sobre a modalidade de apoio ou atendimento mais adequada ao aluno.</p>
+
+          <p><span class="clause-title">Cláusula 25ª -</span> Em observância ao art. 28 da Lei nº 13.146/2015, a ESCOLA não cobrará do CONTRATANTE qualquer valor adicional em razão da condição de pessoa com deficiência, transtorno do espectro autista ou altas habilidades/superdotação do aluno, sendo os custos correspondentes ao Atendimento Educacional Especializado e às adaptações razoáveis oferecidas suportados pela própria instituição, sem prejuízo de eventuais serviços complementares de contratação facultativa e expressamente diversos do objeto deste Contrato, desde que tais serviços não correspondam a recursos, adaptações, apoios ou profissionais cuja disponibilização gratuita seja legalmente atribuída à instituição de ensino.</p>
+
+          <p><span class="clause-title">Cláusula 26ª -</span> A omissão injustificada do CONTRATANTE quanto à existência de necessidade educacional específica ou a não observância, sem justificativa, das orientações e medidas regularmente comunicadas pela ESCOLA serão consideradas na avaliação de eventual prejuízo ao desenvolvimento pedagógico do aluno, especialmente quando ficar demonstrado nexo entre a omissão ou conduta da família e a dificuldade verificada, não podendo ser imputadas exclusivamente à ESCOLA consequências diretamente decorrentes de informações relevantes que lhe tenham sido omitidas.</p>
+          <p><strong>Parágrafo único -</strong> A CONTRATADA poderá solicitar relatórios de acompanhamento de saúde necessários ao desenvolvimento do aluno com necessidades educacionais específicas, quando estritamente indispensáveis ao aprimoramento do apoio pedagógico já ofertado, observado o disposto no § 2º da Cláusula 20ª quanto à não condicionalidade do atendimento a tais documentos.</p>
+
+          <div class="chapter-title">CAPÍTULO IX – DA PROTEÇÃO DE DADOS PESSOAIS E DO USO DE IMAGEM E VOZ</div>
+          <p><span class="clause-title">Cláusula 27ª -</span> Do uso de imagem e voz. O uso de imagem, voz e demais dados pessoais do aluno para fins de identificação, registro pedagógico, comunicação institucional, divulgação e demais finalidades correlatas será disciplinado em documento próprio e autônomo em relação a este Contrato, denominado TERMO DE AUTORIZAÇÃO DE USO DE IMAGEM E VOZ, a ser apresentado ao CONTRATANTE e por ele assinado no ato da matrícula, observadas as disposições do Estatuto da Criança e do Adolescente, da Lei nº 15.211/2025 (ECA Digital) e da Lei nº 13.709/2018 (LGPD).</p>
+          <p><strong>§ 1º -</strong> O TERMO DE AUTORIZAÇÃO DE USO DE IMAGEM E VOZ conterá, no mínimo: (i) a explicitação clara e destacada das diferentes finalidades de uso (pedagógico-institucional interno e divulgação/marketing externo), submetidas a consentimentos específicos e segregados; (ii) a possibilidade de autorização total, parcial ou de recusa, sem prejuízo da participação do aluno nas atividades escolares; (iii) o prazo de vigência e as regras de retenção e eliminação dos registros; e (iv) a possibilidade de revogação, a qualquer tempo, mediante solicitação à ESCOLA.</p>
+          <p><strong>§ 2º -</strong> A eventual recusa, total ou parcial, de autorização para uso de imagem e voz não constitui, em hipótese alguma, causa de recusa de matrícula, tratamento diferenciado indevido ou prejuízo pedagógico ao aluno.</p>
+          <p><strong>§ 3º -</strong> As imagens captadas pelo sistema de monitoramento por câmeras de segurança da ESCOLA, para fins de proteção patrimonial e das pessoas, não se confundem com o uso de imagem disciplinado no TERMO referido no caput desta Cláusula, observando-se, quanto a elas, o disposto na Cláusula sobre monitoramento por câmeras constante do Capítulo IX deste Contrato.</p>
+
+          <p><span class="clause-title">Cláusula 28ª -</span> O CONTRATANTE declara estar ciente de que as imagens captadas, com ou sem gravação de áudio, pelos sistemas de monitoramento da ESCOLA destinam-se exclusivamente às finalidades de segurança, proteção da comunidade escolar, preservação do patrimônio e apuração de fatos relevantes ocorridos em suas dependências, sendo armazenadas pelo prazo compatível com a finalidade do tratamento e com a política interna de retenção de dados da Instituição.</p>
+          <p><strong>Parágrafo único -</strong> O acesso às imagens ficará restrito à Direção da ESCOLA ou às pessoas por ela formalmente autorizadas, para fins de monitoramento e apuração de ocorrências envolvendo áreas comuns e salas de aula, vedada a instalação de equipamentos de monitoramento em banheiros, vestiários ou outros ambientes que comprometam a intimidade dos usuários. As imagens não serão disponibilizadas ao CONTRATANTE, salvo por determinação judicial, requisição de autoridade competente ou nas demais hipóteses expressamente previstas em lei, mediante solicitação formal que contenha elementos suficientes para identificação do fato investigado, inclusive, sempre que possível, a data, o local e o horário aproximado da ocorrência, observadas, em qualquer hipótese, as normas de proteção de dados pessoais, o sigilo das informações e os direitos de terceiros, especialmente das demais crianças, adolescentes, familiares e colaboradores eventualmente registrados nas imagens.</p>
+
+          <p><span class="clause-title">Cláusula 29ª -</span> Os dados pessoais do aluno, dos pais ou responsáveis serão sigilosos e estarão protegidos por determinação da Lei 13.709/2018 (Lei Geral de Proteção de Dados Pessoais LGPD), que dispõe sobre o tratamento de dados pessoais, inclusive nos meios digitais, por pessoa natural ou por pessoa jurídica de direito público ou privado, com o objetivo de proteger os direitos fundamentais de liberdade e de privacidade e o livre desenvolvimento da personalidade da pessoa natural. Os dados pessoais serão tratados exclusivamente para finalidades legítimas relacionadas à relação educacional, administrativa, contratual, legal e de segurança da Instituição, observadas, em cada hipótese, as bases legais e os princípios previstos na Lei nº 13.709/2018.</p>
+          <p><strong>Parágrafo único -</strong> Caso o tratamento de dados pessoais tenha finalidade diversa daquela inicialmente informada e não encontre fundamento em outra base legal prevista na Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), a ESCOLA obterá previamente a autorização específica do CONTRATANTE, quando exigida pela legislação aplicável.</p>
+
+          <div class="chapter-title">CAPÍTULO X – DA COMUNICAÇÃO INSTITUCIONAL</div>
+          <p><span class="clause-title">Cláusula 30ª -</span> Do canal oficial de comunicação. A ESCOLA indicará à família, no ato da matrícula, o(s) canal(is) oficial(is) de comunicação institucional, que poderá(ão) ser, entre outros, aplicativo institucional, portal do aluno, plataforma escolar ou e-mail institucional cadastrado.</p>
+          <p><strong>§ 1º -</strong> As comunicações realizadas pela ESCOLA por meio do(s) canal(is) oficial(is) indicado(s) neste artigo incluindo comunicados, avisos, boletins, notificações financeiras, pedagógicas e disciplinares serão consideradas válidas e eficazes para todos os fins legais e contratuais, presumindo-se regularmente encaminhadas e disponibilizadas ao CONTRATANTE, ressalvada prova de impossibilidade técnica de acesso não imputável ao CONTRATANTE.</p>
+          <p><strong>§ 2º -</strong> É dever do CONTRATANTE manter atualizados, junto à Secretaria da ESCOLA, os dados de contato (endereço eletrônico, telefone e demais informações cadastrais) necessários ao pleno funcionamento do canal oficial de comunicação, aplicando-se, no que couber, o disposto na Cláusula sobre dados cadastrais deste Contrato.</p>
+          <p><strong>§ 3º -</strong> A adoção de canal oficial de comunicação não exclui a possibilidade de a ESCOLA se comunicar com a família por outros meios complementares (circulares impressas, agenda escolar, reuniões, contato telefônico), sempre que entender conveniente ou necessário.</p>
+
+          <div class="chapter-title">CAPÍTULO XI – DA SAÚDE E DA SEGURANÇA</div>
+          <p><span class="clause-title">Cláusula 31ª -</span> Compete à ESCOLA primar pelo real cumprimento dos Protocolos Sanitários exigidos pelas autoridades públicas sanitárias, devendo os pais e/ou responsáveis submeter-se às referidas exigências.</p>
+          <p><strong>Parágrafo único -</strong> Em caso de doença transmissível ou contagiosa, os pais ou responsáveis ficam obrigados a não encaminhar o aluno à ESCOLA durante o período em que houver risco de transmissão, observando as orientações médicas e sanitárias aplicáveis, podendo a ESCOLA solicitar documento médico que ateste a aptidão para retorno às atividades quando a natureza da enfermidade, o protocolo sanitário aplicável ou as circunstâncias do caso assim recomendarem.</p>
+
+          <div class="chapter-title">CAPÍTULO XII – DISPOSIÇÕES GERAIS E FINAIS</div>
+          <p><span class="clause-title">Cláusula 32ª -</span> O presente Contrato é celebrado sob a égide dos artigos 206, incisos II e III, e 209 da Constituição Federal, ou seja, é baseado nos princípios da liberdade de aprender e de ensinar, bem como do pluralismo de ideias e de concepções pedagógicas. Os valores avençados neste instrumento são de prévio conhecimento do CONTRATANTE, nos termos da Lei nº 8.078, de 11 de setembro de 1990 (Código de Defesa do Consumidor), da Lei nº 9.870/99 (Lei da Anuidade Escolar) e da Lei nº 9.394/96 (Lei de Diretrizes e Bases da Educação), e foram afixados em local de fácil acesso e de visualização para conhecimento dos interessados.</p>
+
+          <p><span class="clause-title">Cláusula 33ª -</span> O CONTRATANTE declara que: a) são seus os dados cadastrais aqui informados; b) está de acordo que as comunicações, avisos e correspondências da ESCOLA poderão ser encaminhados pelos canais oficiais previstos na Cláusula 30ª, bem como, quando necessário, entregues ao próprio ALUNO em envelope ou comunicação lacrada ou encaminhados ao endereço físico informado pelo CONTRATANTE; c) afirma estar ciente de que, em caso de alteração dos dados cadastrais, compromete-se a fazer a comunicação por escrito à ESCOLA no prazo de até 30 (trinta) dias a contar da mudança do domicílio, sob pena de se considerar avisado do conteúdo das referidas correspondências, inclusive cartas comunicando a inclusão dos nomes dos responsáveis nos registros de cadastro de inadimplentes.</p>
+          <p><strong>Parágrafo único -</strong> No caso de o envio da correspondência ser feito por meio do próprio aluno, será mantido o sigilo do texto, mediante lacre ou envelope.</p>
+
+          <p><span class="clause-title">Cláusula 34ª -</span> Sempre que o aluno, quando maior de 18 (dezoito) anos, ou o CONTRATANTE solicitar documento escolar, deverá fazê-lo por escrito.</p>
+          <p><strong>Parágrafo único -</strong> A ESCOLA tentará entregar o documento solicitado o mais rápido possível, mas terá prazo de até 30 (trinta) dias para fornecer a documentação de interesse do aluno, contado da data do protocolo do pedido na Secretaria, salvo quando a legislação ou regulamentação educacional estabelecer prazo específico inferior.</p>
+
+          <p><span class="clause-title">Cláusula 35ª -</span> Qualquer supressão ou tolerância por parte da ESCOLA em exigir o cumprimento de quaisquer condições ou termos contratuais, ou em exercer direito decorrente do contrato, não consistirá em renúncia a eles e não prejudicará, portanto, o direito de exigi-los ou exercê-los a qualquer tempo.</p>
+
+          <p><span class="clause-title">Cláusula 36ª -</span> As partes atribuem ao presente Contrato plena eficácia e força executiva judicial e extrajudicial.</p>
+
+          <p><span class="clause-title">Cláusula 37ª -</span> Pelo presente instrumento particular de Contrato de Prestação de Serviços Educacionais, a Instituição de Ensino CONTRATADA tem o direito à cessão dos direitos creditórios em relação a todos os valores das anuidades, matrículas escolares e outros créditos por ela detidos, para empresa por ela indicada.</p>
+
+          <p><span class="clause-title">Cláusula 38ª -</span> Na hipótese de assinatura deste instrumento por meio eletrônico e/ou digital, as partes já admitem como válida a formalização e assinatura do presente instrumento por esses meios, incluindo todas as páginas de assinatura e eventuais anexos, bem como declaram que representam a integralidade dos termos entre elas acordados, nos termos dos arts. 107, 219 e 220 do Código Civil, concordando e reconhecendo como válida assinatura eletrônica conferida em plataformas de assinatura CERTSIGN ou outras equivalentes no mercado, ainda que não utilizem certificado digital no padrão ICP-Brasil. A formalização do presente instrumento na forma acordada retro será suficiente para a validade jurídica e integral vinculação das partes ao seu inteiro teor.</p>
+
+          <p><span class="clause-title">Cláusula 39ª -</span> Para dirimir quaisquer controvérsias oriundas deste Contrato, as partes elegem o Foro da Comarca de Fortaleza, Estado do Ceará, com renúncia expressa a qualquer outro, por mais privilegiado que seja ou venha a ser, ressalvadas as hipóteses de competência absoluta ou as disposições legais de ordem pública aplicáveis.</p>
+
+          <p style="margin-top: 12px;">
+            E, por estarem justas e contratadas, as partes aderem integralmente às cláusulas e condições do presente Contrato de Prestação de Serviços Educacionais, mediante assinatura do respectivo CONTRATO DE PRESTAÇÃO DE SERVIÇOS EDUCACIONAIS, que contém as informações individualizadas da contratação, especialmente a identificação das partes, do(a) aluno(a), da unidade escolar, do curso, da série/ano, da Ficha Financeira, dos valores, das datas de vencimento, das condições comerciais e demais informações específicas da matrícula.
+          </p>
+
+          <!-- LOCAL, DATA E ASSINATURAS FÍSICAS (EXATAMENTE COMO NO CONTRATO ORIGINAL) -->
+          <div class="page-break-avoid" style="margin-top: 28px;">
+            <p style="text-align: right; margin-bottom: 42px;">
+              Fortaleza (CE), <span id="out_data_atual" class="font-bold"></span>.
+            </p>
+
+            <div style="display: flex; justify-content: space-between; gap: 32px; text-align: center; margin-top: 24px;">
+              <div style="flex: 1;">
+                <div style="border-top: 1px solid #000000; padding-top: 6px; font-weight: bold;">
+                  COLÉGIO INOVAR<br/>
+                  <span style="font-size: 9.5pt; font-weight: normal;">Escolinha Turma do Pererê S/C Ltda<br/>CNPJ: 00.968.421/0001-00</span>
+                </div>
+              </div>
+              <div style="flex: 1;">
+                <div style="border-top: 1px solid #000000; padding-top: 6px; font-weight: bold;">
+                  CONTRATANTE<br/>
+                  <span id="out_assinatura_contratante" style="font-size: 9.5pt; font-weight: normal;"></span><br/>
+                  <span id="out_assinatura_cpf" style="font-size: 9.5pt; font-weight: normal;"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ (NÃO IMPRESSO) -->
+  <footer class="no-print bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+    Colégio Inovar • Sistema Interno de Matrícula e Geração de Contrato 2027 • Fortaleza - CE
+  </footer>
+
+  <script>
+    // Estado atual do Wizard
+    let currentStep = 1;
+    let installmentsData = [];
+
+    // Inicialização ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      recalculateInstallments();
+    });
+
+    // =========================================================================
+    // MÁSCARAS DE FORMULÁRIO E BUSCA DE CEP
+    // =========================================================================
+    function maskCPF(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 11);
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      input.value = v;
+    }
+
+    function maskCEP(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 8);
+      v = v.replace(/^(\d{5})(\d)/, '$1-$2');
+      input.value = v;
+    }
+
+    function maskDate(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 8);
+      v = v.replace(/(\d{2})(\d)/, '$1/$2');
+      v = v.replace(/(\d{2})(\d)/, '$1/$2');
+      input.value = v;
+    }
+
+    function maskPhone(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 10) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+      } else if (v.length > 5) {
+        v = v.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+      }
+      input.value = v;
+    }
+
+    async function fetchCEP() {
+      const cepInput = document.getElementById('c_cep');
+      const cep = cepInput.value.replace(/\D/g, '');
+      if (cep.length !== 8) return;
+
+      const loader = document.getElementById('cep-loading');
+      loader.classList.remove('hidden');
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        const data = await res.json();
+        if (!data.erro) {
+          if (data.logradouro) document.getElementById('c_rua').value = data.logradouro.toUpperCase();
+          if (data.bairro) document.getElementById('c_bairro').value = data.bairro.toUpperCase();
+          if (data.localidade) document.getElementById('c_cidade').value = data.localidade.toUpperCase();
+          if (data.uf) document.getElementById('c_uf').value = data.uf.toUpperCase();
+        }
+      } catch (e) {
+        // Fallback silencioso se estiver offline
+      } finally {
+        loader.classList.add('hidden');
+      }
+    }
+
+    function toggleGuardaField() {
+      const sit = document.getElementById('a_situacao_pais').value;
+      const guardaSelect = document.getElementById('a_guarda');
+      if (sit === 'Separados' || sit === 'Divorciados') {
+        guardaSelect.focus();
+      } else {
+        guardaSelect.value = '';
+      }
+    }
+
+    // =========================================================================
+    // CÁLCULO E EDIÇÃO DA FICHA FINANCEIRA
+    // =========================================================================
+    function parseBRL(str) {
+      if (!str) return 0;
+      const clean = str.replace(/\./g, '').replace(',', '.').replace(/[^\d.-]/g, '');
+      return parseFloat(clean) || 0;
+    }
+
+    function formatBRL(num) {
+      return num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function recalculateInstallments() {
+      const anuidadeVal = parseBRL(document.getElementById('f_anuidade').value);
+      const qtd = parseInt(document.getElementById('f_qtd_parcelas').value, 10) || 12;
+      const dia = document.getElementById('f_dia_vencimento').value || '10';
+
+      const baseParcela = Math.floor((anuidadeVal / qtd) * 100) / 100;
+      const diff = Math.round((anuidadeVal - baseParcela * qtd) * 100) / 100;
+
+      installmentsData = [];
+      for (let i = 1; i <= qtd; i++) {
+        let venc = '';
+        if (i === 1) {
+          venc = 'Assinatura';
+        } else {
+          // Meses 02 a 12 de 2027 conforme modelo do contrato
+          const month = String(i).padStart(2, '0');
+          venc = `${dia}/${month}/2027`;
+        }
+        const val = i === 1 ? baseParcela + diff : baseParcela;
+        installmentsData.push({
+          parcela: i,
+          vencimento: venc,
+          valor: formatBRL(val)
+        });
+      }
+      renderFichaEditor();
+    }
+
+    function renderFichaEditor() {
+      const tbody = document.getElementById('ficha-editor-body');
+      tbody.innerHTML = '';
+      installmentsData.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+        tr.innerHTML = `
+          <td class="py-2.5 px-4 font-bold text-inovar-navy">${item.parcela}ª Parcela</td>
+          <td class="py-2.5 px-4">
+            <input type="text" value="${item.vencimento}" onchange="updateInstallment(${idx}, 'vencimento', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm w-36 focus:border-inovar-cyan outline-none" />
+          </td>
+          <td class="py-2.5 px-4">
+            <input type="text" value="${item.valor}" onchange="updateInstallment(${idx}, 'valor', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm w-36 font-semibold focus:border-inovar-cyan outline-none" />
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateInstallment(index, field, value) {
+      installmentsData[index][field] = value;
+    }
+
+    // =========================================================================
+    // VALIDAÇÃO ESTRITA DE CAMPOS OBRIGATÓRIOS (*) E NAVEGAÇÃO
+    // =========================================================================
+    function validateStep(stepNum) {
+      const section = document.getElementById(`step-${stepNum}`);
+      const requiredFields = section.querySelectorAll('[data-required="true"]');
+      const missingLabels = [];
+
+      // Limpa erros anteriores
+      section.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
+
+      requiredFields.forEach(field => {
+        if (!field.value || field.value.trim() === '') {
+          field.classList.add('field-error');
+          missingLabels.push(field.getAttribute('data-label') || 'Campo obrigatório');
+        }
+      });
+
+      // Validação específica do rádio de Turno na Etapa 2
+      if (stepNum === 2) {
+        const turnoChecked = document.querySelector('input[name="a_turno"]:checked');
+        if (!turnoChecked) {
+          missingLabels.push('Turno (Manhã ou Tarde)');
+          document.querySelectorAll('input[name="a_turno"]').forEach(r => {
+            r.parentElement.classList.add('field-error');
+          });
+        } else {
+          document.querySelectorAll('input[name="a_turno"]').forEach(r => {
+            r.parentElement.classList.remove('field-error');
+          });
+        }
+      }
+
+      if (missingLabels.length > 0) {
+        const banner = document.getElementById('validation-banner');
+        const list = document.getElementById('validation-list');
+        list.textContent = `Campos pendentes: ${missingLabels.join(', ')}.`;
+        banner.classList.remove('hidden');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+
+      hideValidationBanner();
+      return true;
+    }
+
+    function hideValidationBanner() {
+      document.getElementById('validation-banner').classList.add('hidden');
+    }
+
+    function nextStep(fromStep) {
+      if (!validateStep(fromStep)) return;
+      goToStep(fromStep + 1);
+    }
+
+    function tryGoToStep(targetStep) {
+      // Permite voltar livremente, mas exige validação para avançar
+      if (targetStep <= currentStep) {
+        hideValidationBanner();
+        goToStep(targetStep);
+        return;
+      }
+      for (let s = currentStep; s < targetStep; s++) {
+        if (!validateStep(s)) return;
+      }
+      goToStep(targetStep);
+    }
+
+    function goToStep(stepNum) {
+      currentStep = stepNum;
+      for (let i = 1; i <= 4; i++) {
+        const sec = document.getElementById(`step-${i}`);
+        const tab = document.getElementById(`step-tab-${i}`);
+        const badge = tab.querySelector('span');
+        const label = tab.querySelector('div > div:first-child');
+        const title = tab.querySelector('div > div:last-child');
+
+        if (i === stepNum) {
+          sec.classList.remove('hidden');
+          tab.className = 'step-tab flex items-center gap-3 p-3 rounded-xl border-2 border-inovar-blue bg-sky-50/70 text-left transition cursor-pointer';
+          badge.className = 'w-8 h-8 rounded-full bg-inovar-blue text-white font-bold text-sm flex items-center justify-center flex-shrink-0';
+          label.className = 'text-[11px] font-bold uppercase tracking-wider text-inovar-blue';
+          title.className = 'text-xs sm:text-sm font-bold text-inovar-navy leading-tight';
+        } else if (i < stepNum) {
+          sec.classList.add('hidden');
+          tab.className = 'step-tab flex items-center gap-3 p-3 rounded-xl border-2 border-emerald-500/50 bg-emerald-50/40 text-left transition cursor-pointer';
+          badge.className = 'w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center flex-shrink-0';
+          label.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-700';
+          title.className = 'text-xs sm:text-sm font-bold text-slate-800 leading-tight';
+        } else {
+          sec.classList.add('hidden');
+          tab.className = 'step-tab flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer';
+          badge.className = 'w-8 h-8 rounded-full bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center flex-shrink-0';
+          label.className = 'text-[11px] font-bold uppercase tracking-wider text-slate-400';
+          title.className = 'text-xs sm:text-sm font-bold text-slate-600 leading-tight';
+        }
+      }
+
+      if (stepNum === 4) {
+        populateContract();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // PREENCHIMENTO AUTOMÁTICO DO CONTRATO INTEGRAL
+    // =========================================================================
+    function populateContract() {
+      const getVal = (id) => (document.getElementById(id).value || '').trim();
+
+      // Dados do Contratante
+      const cNome = getVal('c_nome').toUpperCase();
+      const cCpf = getVal('c_cpf');
+      document.getElementById('out_c_nome').textContent = cNome;
+      document.getElementById('out_c_rua').textContent = getVal('c_rua').toUpperCase();
+      document.getElementById('out_c_numero').textContent = getVal('c_numero').toUpperCase();
+      document.getElementById('out_c_bairro').textContent = getVal('c_bairro').toUpperCase();
+      document.getElementById('out_c_cidade').textContent = getVal('c_cidade').toUpperCase();
+      document.getElementById('out_c_uf').textContent = getVal('c_uf').toUpperCase();
+      document.getElementById('out_c_cep').textContent = getVal('c_cep');
+      document.getElementById('out_c_telefone').textContent = getVal('c_telefone') || '—';
+      document.getElementById('out_c_whatsapp').textContent = getVal('c_whatsapp');
+      document.getElementById('out_c_email').textContent = getVal('c_email').toLowerCase();
+      document.getElementById('out_c_parentesco').textContent = getVal('c_parentesco');
+      document.getElementById('out_c_estadocivil').textContent = getVal('c_estadocivil');
+      document.getElementById('out_c_rg').textContent = getVal('c_rg').toUpperCase() || '—';
+      document.getElementById('out_c_cpf').textContent = cCpf;
+      document.getElementById('out_c_nascimento').textContent = getVal('c_nascimento');
+      document.getElementById('out_c_profissao').textContent = getVal('c_profissao').toUpperCase();
+      document.getElementById('out_c_trabalho').textContent = getVal('c_trabalho').toUpperCase() || '—';
+
+      // Dados do Aluno e Filiação
+      document.getElementById('out_a_pai').textContent = getVal('a_pai').toUpperCase();
+      document.getElementById('out_a_mae').textContent = getVal('a_mae').toUpperCase();
+      document.getElementById('out_a_nome').textContent = getVal('a_nome').toUpperCase();
+      document.getElementById('out_a_matricula').textContent = getVal('a_matricula').toUpperCase() || '2027/____';
+      document.getElementById('out_a_serie').textContent = getVal('a_serie').toUpperCase();
+      document.getElementById('out_a_fone_pais').textContent = getVal('a_fone_pais') || '—';
+      document.getElementById('out_a_outro_contato').textContent = getVal('a_outro_contato').toUpperCase();
+      document.getElementById('out_a_email_pais').textContent = getVal('a_email_pais').toLowerCase() || getVal('c_email').toLowerCase();
+      document.getElementById('out_a_alergias').textContent = getVal('a_alergias').toUpperCase() || 'NENHUMA';
+      document.getElementById('out_a_observacoes').textContent = getVal('a_observacoes').toUpperCase() || '—';
+
+      // Checkboxes Situação dos Pais
+      const sit = getVal('a_situacao_pais');
+      document.getElementById('chk_casados').textContent = sit === 'Casados' ? 'X' : '  ';
+      document.getElementById('chk_separados').textContent = sit === 'Separados' ? 'X' : '  ';
+      document.getElementById('chk_divorciados').textContent = sit === 'Divorciados' ? 'X' : '  ';
+      document.getElementById('chk_outros').textContent = sit === 'Outros' ? 'X' : '  ';
+
+      // Checkboxes Guarda
+      const guarda = getVal('a_guarda');
+      document.getElementById('chk_unilateral').textContent = guarda === 'Unilateral' ? 'X' : '  ';
+      document.getElementById('chk_compartilhada').textContent = guarda === 'Compartilhada' ? 'X' : '  ';
+
+      // Checkboxes Turno
+      const turno = document.querySelector('input[name="a_turno"]:checked')?.value || '';
+      document.getElementById('chk_manha').textContent = turno === 'Manhã' ? 'X' : '  ';
+      document.getElementById('chk_tarde').textContent = turno === 'Tarde' ? 'X' : '  ';
+
+      // Assinatura Contratante
+      document.getElementById('out_assinatura_contratante').textContent = cNome;
+      document.getElementById('out_assinatura_cpf').textContent = `CPF: ${cCpf}`;
+
+      // Data atual automática no rodapé do contrato
+      const hoje = new Date();
+      const meses = [
+        'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+        'julho', 'agosto', 'setembro', 'outubro', 'nov
