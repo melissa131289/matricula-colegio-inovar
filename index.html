@@ -1297,4 +1297,84 @@
       const hoje = new Date();
       const meses = [
         'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
-        'julho', 'agosto', 'setembro', 'outubro', 'nov
+        'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
+      ];
+      const diaAtual = String(hoje.getDate()).padStart(2, '0');
+      const mesAtual = meses[hoje.getMonth()];
+      const anoAtual = hoje.getFullYear();
+      document.getElementById('out_data_atual').textContent = `${diaAtual} de ${mesAtual} de ${anoAtual}`;
+
+      // Detalhamento Financeiro e Ficha Financeira
+      document.getElementById('out_f_anuidade').textContent = getVal('f_anuidade');
+      const qtdVal = getVal('f_qtd_parcelas');
+      document.getElementById('out_f_qtd_parcelas').textContent = qtdVal === '1' ? '1 parcela' : `${qtdVal} parcelas`;
+
+      const fichaOut = document.getElementById('out_ficha_body');
+      fichaOut.innerHTML = '';
+      installmentsData.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${item.parcela}ª Parcela</td>
+          <td>${item.vencimento}</td>
+          <td>R$ ${item.valor}</td>
+        `;
+        fichaOut.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // BOTÕES DE TESTE E LIMPEZA RÁPIDA
+    // =========================================================================
+    function fillSampleData() {
+      document.getElementById('c_nome').value = 'MARIA HELENA DA SILVA SOUZA';
+      document.getElementById('c_parentesco').value = 'Mãe';
+      document.getElementById('c_cpf').value = '123.456.789-00';
+      document.getElementById('c_rg').value = '2008012345-6 SSP/CE';
+      document.getElementById('c_nascimento').value = '15/05/1988';
+      document.getElementById('c_estadocivil').value = 'Casado(a)';
+      document.getElementById('c_profissao').value = 'ADMINISTRADORA';
+      document.getElementById('c_trabalho').value = 'EMPRESA EXEMPLO LTDA';
+      document.getElementById('c_cep').value = '60130-440';
+      document.getElementById('c_rua').value = 'RUA CRUZ ABREU';
+      document.getElementById('c_numero').value = '765';
+      document.getElementById('c_bairro').value = 'SÃO JOÃO DO TAUAPE';
+      document.getElementById('c_cidade').value = 'FORTALEZA';
+      document.getElementById('c_uf').value = 'CE';
+      document.getElementById('c_telefone').value = '(85) 3257-3687';
+      document.getElementById('c_whatsapp').value = '(85) 98960-5500';
+      document.getElementById('c_email').value = 'responsavel@exemplo.com';
+
+      document.getElementById('a_nome').value = 'JOÃO MIGUEL DA SILVA SOUZA';
+      document.getElementById('a_matricula').value = '2027-001';
+      document.getElementById('a_serie').value = '1º ANO - ENSINO FUNDAMENTAL';
+      document.querySelector('input[name="a_turno"][value="Manhã"]').checked = true;
+      document.getElementById('a_pai').value = 'CARLOS EDUARDO SOUZA';
+      document.getElementById('a_mae').value = 'MARIA HELENA DA SILVA SOUZA';
+      document.getElementById('a_situacao_pais').value = 'Casados';
+      document.getElementById('a_guarda').value = '';
+      document.getElementById('a_fone_pais').value = '(85) 99236-3663';
+      document.getElementById('a_outro_contato').value = 'AVÓ MATERNA - (85) 98888-7777';
+      document.getElementById('a_email_pais').value = 'familia@exemplo.com';
+      document.getElementById('a_alergias').value = 'NENHUMA';
+      document.getElementById('a_observacoes').value = 'AUTORIZADA A RETIRADA PELA AVÓ MATERNA.';
+      hideValidationBanner();
+    }
+
+    function resetForm() {
+      if (!confirm('Deseja limpar todos os campos preenchidos?')) return;
+      document.querySelectorAll('input[type="text"], input[type="email"], select').forEach(el => {
+        if (el.id === 'c_cidade') el.value = 'FORTALEZA';
+        else if (el.id === 'c_uf') el.value = 'CE';
+        else if (el.id === 'f_anuidade') el.value = '7.854,10';
+        else if (el.id === 'f_qtd_parcelas') el.value = '12';
+        else if (el.id === 'f_dia_vencimento') el.value = '10';
+        else el.value = '';
+      });
+      document.querySelectorAll('input[name="a_turno"]').forEach(r => r.checked = false);
+      recalculateInstallments();
+      hideValidationBanner();
+      goToStep(1);
+    }
+  </script>
+</body>
+</html>
