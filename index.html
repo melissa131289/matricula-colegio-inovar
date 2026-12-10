@@ -32,7 +32,6 @@
     }
   </script>
   <style>
-    /* Estilos gerais e de validação */
     body {
       background-color: #F4F7FB;
       color: #1E293B;
@@ -44,7 +43,6 @@
       box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
     }
 
-    /* Estilos da folha de contrato A4 */
     .contract-paper {
       font-family: "Times New Roman", Times, serif;
       color: #000000;
@@ -90,7 +88,6 @@
       font-size: 10.5pt;
     }
 
-    /* Regras de Impressão A4 */
     @media print {
       body {
         background: #FFFFFF !important;
@@ -131,28 +128,20 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans">
 
-  <!-- CABEÇALHO INSTITUCIONAL (NÃO IMPRESSO) -->
+  <!-- CABEÇALHO INSTITUCIONAL -->
   <header class="no-print bg-gradient-to-r from-inovar-navy via-inovar-navyDark to-inovar-navy text-white shadow-lg border-b-4 border-inovar-orange">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-4">
-        <!-- Logotipo Vetorial Fiel ao Colégio Inovar -->
         <div class="bg-white p-2 rounded-2xl shadow-md flex-shrink-0">
           <svg width="64" height="64" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Colégio Inovar">
-            <!-- Arco Laranja Esquerdo -->
             <path d="M52 10C22 16 6 46 14 76C19 94 34 107 52 112C36 104 25 89 22 70C18 44 32 20 52 10Z" fill="#F58220"/>
-            <!-- Arco Azul Celeste Superior -->
             <path d="M40 24C64 12 94 22 104 46C110 60 108 75 100 87C103 73 101 58 93 45C80 26 57 20 40 24Z" fill="#009EE3"/>
-            <!-- Arco Azul Marinho Inferior -->
             <path d="M18 96C42 118 82 118 104 94C112 85 116 74 116 62C113 76 105 88 92 96C69 110 38 108 18 96Z" fill="#0B2D5B"/>
-            <!-- Texto Colégio -->
             <text x="60" y="39" text-anchor="middle" fill="#0066B3" font-family="Inter, sans-serif" font-weight="800" font-size="13">Colégio</text>
-            <!-- Emblema C I -->
             <path d="M56 48C43 48 35 56 35 67C35 78 43 86 56 86C61 86 65 84 68 81L62 75C60 77 58 78 55 78C48 78 44 73 44 67C44 61 48 56 55 56C58 56 60 57 62 59L68 53C65 50 61 48 56 48Z" fill="#0066B3"/>
             <rect x="71" y="48" width="11" height="38" rx="2" fill="#0066B3"/>
-            <!-- Órbita atômica -->
             <ellipse cx="76" cy="67" rx="16" ry="6" transform="rotate(-25 76 67)" stroke="#009EE3" stroke-width="2"/>
             <ellipse cx="76" cy="67" rx="16" ry="6" transform="rotate(25 76 67)" stroke="#F58220" stroke-width="2"/>
-            <!-- Texto Inovar -->
             <text x="61" y="102" text-anchor="middle" fill="#0B2D5B" font-family="Inter, sans-serif" font-weight="800" font-size="15">Inovar</text>
           </svg>
         </div>
@@ -166,7 +155,6 @@
         </div>
       </div>
 
-      <!-- Botões de Ação Rápida no Topo -->
       <div class="flex items-center gap-2 self-end md:self-center">
         <button type="button" onclick="fillSampleData()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/20 transition flex items-center gap-1.5 cursor-pointer">
           <svg class="w-4 h-4 text-inovar-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
@@ -182,10 +170,9 @@
   <!-- CONTEÚDO PRINCIPAL -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
 
-    <!-- BARRA DE PROGRESSO DO WIZARD (NÃO IMPRESSA) -->
+    <!-- BARRA DE PROGRESSO DO WIZARD -->
     <div class="no-print mb-8 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" id="stepper-container">
-        <!-- Etapa 1 -->
         <button type="button" onclick="tryGoToStep(1)" id="step-tab-1" class="step-tab flex items-center gap-3 p-3 rounded-xl border-2 border-inovar-blue bg-sky-50/70 text-left transition cursor-pointer">
           <span class="w-8 h-8 rounded-full bg-inovar-blue text-white font-bold text-sm flex items-center justify-center flex-shrink-0">1</span>
           <div>
@@ -194,7 +181,6 @@
           </div>
         </button>
 
-        <!-- Etapa 2 -->
         <button type="button" onclick="tryGoToStep(2)" id="step-tab-2" class="step-tab flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
           <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center flex-shrink-0">2</span>
           <div>
@@ -203,7 +189,6 @@
           </div>
         </button>
 
-        <!-- Etapa 3 -->
         <button type="button" onclick="tryGoToStep(3)" id="step-tab-3" class="step-tab flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
           <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center flex-shrink-0">3</span>
           <div>
@@ -212,7 +197,6 @@
           </div>
         </button>
 
-        <!-- Etapa 4 -->
         <button type="button" onclick="tryGoToStep(4)" id="step-tab-4" class="step-tab flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 bg-white text-left transition cursor-pointer">
           <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center flex-shrink-0">4</span>
           <div>
@@ -223,7 +207,7 @@
       </div>
     </div>
 
-    <!-- CAIXA DE ALERTA DE VALIDAÇÃO (NÃO IMPRESSA) -->
+    <!-- CAIXA DE ALERTA DE VALIDAÇÃO -->
     <div id="validation-banner" class="no-print hidden mb-6 bg-red-50 border-l-4 border-red-600 text-red-800 p-4 rounded-xl shadow-sm flex items-start gap-3">
       <svg class="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
       <div class="flex-1">
@@ -246,13 +230,11 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
-        <!-- Nome Completo -->
         <div class="md:col-span-8">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nome Completo do Contratante <span class="text-red-600">*</span></label>
           <input type="text" id="c_nome" data-required="true" data-label="Nome Completo do Contratante" placeholder="Ex: Maria Helena da Silva Souza" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Parentesco -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Parentesco com o(a) Aluno(a) <span class="text-red-600">*</span></label>
           <select id="c_parentesco" data-required="true" data-label="Parentesco com o(a) Aluno(a)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm bg-white">
@@ -265,25 +247,21 @@
           </select>
         </div>
 
-        <!-- CPF -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">CPF <span class="text-red-600">*</span></label>
           <input type="text" id="c_cpf" data-required="true" data-label="CPF do Contratante" maxlength="14" oninput="maskCPF(this)" placeholder="000.000.000-00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm" />
         </div>
 
-        <!-- RG -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">RG (Opcional)</label>
           <input type="text" id="c_rg" placeholder="Ex: 2008012345-6 SSP/CE" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Data de Nascimento -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Data de Nascimento <span class="text-red-600">*</span></label>
           <input type="text" id="c_nascimento" data-required="true" data-label="Data de Nascimento" maxlength="10" oninput="maskDate(this)" placeholder="DD/MM/AAAA" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm" />
         </div>
 
-        <!-- Estado Civil -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Estado Civil <span class="text-red-600">*</span></label>
           <select id="c_estadocivil" data-required="true" data-label="Estado Civil" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm bg-white">
@@ -297,19 +275,16 @@
           </select>
         </div>
 
-        <!-- Profissão -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Profissão <span class="text-red-600">*</span></label>
           <input type="text" id="c_profissao" data-required="true" data-label="Profissão" placeholder="Ex: Administradora" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Local de Trabalho -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Local de Trabalho</label>
           <input type="text" id="c_trabalho" placeholder="Ex: Empresa / Órgão (Opcional)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- CEP -->
         <div class="md:col-span-3">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">CEP <span class="text-red-600">*</span></label>
           <div class="relative">
@@ -318,56 +293,47 @@
           </div>
         </div>
 
-        <!-- Endereço (Rua) -->
         <div class="md:col-span-7">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Endereço (Rua / Avenida) <span class="text-red-600">*</span></label>
           <input type="text" id="c_rua" data-required="true" data-label="Endereço (Rua)" placeholder="Ex: Rua Cruz Abreu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Número -->
         <div class="md:col-span-2">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nº <span class="text-red-600">*</span></label>
           <input type="text" id="c_numero" data-required="true" data-label="Número do Endereço" placeholder="Ex: 765" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Bairro -->
         <div class="md:col-span-5">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Bairro <span class="text-red-600">*</span></label>
           <input type="text" id="c_bairro" data-required="true" data-label="Bairro" placeholder="Ex: São João do Tauape" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Cidade -->
         <div class="md:col-span-5">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Cidade <span class="text-red-600">*</span></label>
           <input type="text" id="c_cidade" data-required="true" data-label="Cidade" value="FORTALEZA" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- UF -->
         <div class="md:col-span-2">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">UF <span class="text-red-600">*</span></label>
           <input type="text" id="c_uf" data-required="true" data-label="UF" maxlength="2" value="CE" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Telefone -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Telefone (Opcional)</label>
           <input type="text" id="c_telefone" maxlength="15" oninput="maskPhone(this)" placeholder="(85) 3257-0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm" />
         </div>
 
-        <!-- WhatsApp -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">WhatsApp <span class="text-red-600">*</span></label>
           <input type="text" id="c_whatsapp" data-required="true" data-label="WhatsApp do Contratante" maxlength="15" oninput="maskPhone(this)" placeholder="(85) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm" />
         </div>
 
-        <!-- E-mail -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">E-mail <span class="text-red-600">*</span></label>
           <input type="email" id="c_email" data-required="true" data-label="E-mail do Contratante" placeholder="responsavel@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm lowercase" />
         </div>
       </div>
 
-      <!-- Botões de Navegação Etapa 1 -->
       <div class="mt-8 pt-5 border-t border-slate-100 flex justify-end">
         <button type="button" onclick="nextStep(1)" class="px-6 py-3 rounded-xl bg-inovar-orange hover:bg-inovar-orangeHover text-white font-bold text-sm shadow-md shadow-orange-500/20 transition flex items-center gap-2 cursor-pointer">
           Próxima Etapa: Dados do(a) Aluno(a)
@@ -383,43 +349,40 @@
       <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-inovar-navy">2. Dados do(a) Aluno(a) e Filiação</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Informações escolares, filiação, guarda e saúde do estudante.</p>
+          <p class="text-xs sm:text-sm text-slate-500">Ao escolher a série, o valor da anuidade será ajustado automaticamente na próxima etapa.</p>
         </div>
         <span class="text-xs font-semibold text-red-600 bg-red-50 px-3 py-1 rounded-full self-start">* Campos obrigatórios</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
-        <!-- Nome do Aluno -->
         <div class="md:col-span-8">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nome Completo do(a) Aluno(a) <span class="text-red-600">*</span></label>
           <input type="text" id="a_nome" data-required="true" data-label="Nome do(a) Aluno(a)" placeholder="Ex: João Miguel da Silva Barbosa" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Nº de Matrícula -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nº de Matrícula (Opcional)</label>
           <input type="text" id="a_matricula" placeholder="Ex: 2027-001 (deixe vazio p/ secretaria)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Série / Ano -->
         <div class="md:col-span-6">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Série / Ano <span class="text-red-600">*</span></label>
-          <select id="a_serie" data-required="true" data-label="Série / Ano" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm bg-white">
+          <select id="a_serie" onchange="updateAnuidadeBySerie()" data-required="true" data-label="Série / Ano" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm bg-white">
             <option value="">Selecione a série...</option>
-            <optgroup label="Educação Infantil">
+            <optgroup label="Educação Infantil (Anuidade: R$ 6.778,46)">
               <option value="INFANTIL II">INFANTIL II</option>
               <option value="INFANTIL III">INFANTIL III</option>
               <option value="INFANTIL IV">INFANTIL IV</option>
               <option value="INFANTIL V">INFANTIL V</option>
             </optgroup>
-            <optgroup label="Ensino Fundamental I">
+            <optgroup label="Ensino Fundamental I (Anuidade: R$ 7.854,10)">
               <option value="1º ANO - ENSINO FUNDAMENTAL">1º ANO - ENSINO FUNDAMENTAL</option>
               <option value="2º ANO - ENSINO FUNDAMENTAL">2º ANO - ENSINO FUNDAMENTAL</option>
               <option value="3º ANO - ENSINO FUNDAMENTAL">3º ANO - ENSINO FUNDAMENTAL</option>
               <option value="4º ANO - ENSINO FUNDAMENTAL">4º ANO - ENSINO FUNDAMENTAL</option>
               <option value="5º ANO - ENSINO FUNDAMENTAL">5º ANO - ENSINO FUNDAMENTAL</option>
             </optgroup>
-            <optgroup label="Ensino Fundamental II">
+            <optgroup label="Ensino Fundamental II (Anuidade: R$ 8.044,98)">
               <option value="6º ANO - ENSINO FUNDAMENTAL">6º ANO - ENSINO FUNDAMENTAL</option>
               <option value="7º ANO - ENSINO FUNDAMENTAL">7º ANO - ENSINO FUNDAMENTAL</option>
               <option value="8º ANO - ENSINO FUNDAMENTAL">8º ANO - ENSINO FUNDAMENTAL</option>
@@ -428,7 +391,6 @@
           </select>
         </div>
 
-        <!-- Turno -->
         <div class="md:col-span-6">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Turno <span class="text-red-600">*</span></label>
           <div class="grid grid-cols-2 gap-3">
@@ -443,19 +405,16 @@
           </div>
         </div>
 
-        <!-- Nome do Pai -->
         <div class="md:col-span-6">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nome do Pai do(a) Aluno(a) <span class="text-red-600">*</span></label>
           <input type="text" id="a_pai" data-required="true" data-label="Nome do Pai do(a) Aluno(a)" placeholder="Ex: Carlos Eduardo Barbosa" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Nome da Mãe -->
         <div class="md:col-span-6">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nome da Mãe do(a) Aluno(a) <span class="text-red-600">*</span></label>
           <input type="text" id="a_mae" data-required="true" data-label="Nome da Mãe do(a) Aluno(a)" placeholder="Ex: Maria Helena da Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Situação dos Pais -->
         <div class="md:col-span-6">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Pais do(a) Aluno(a) são: <span class="text-red-600">*</span></label>
           <select id="a_situacao_pais" data-required="true" data-label="Situação dos Pais do(a) Aluno(a)" onchange="toggleGuardaField()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm bg-white">
@@ -467,7 +426,6 @@
           </select>
         </div>
 
-        <!-- Modalidade de Guarda (Condicional) -->
         <div class="md:col-span-6" id="guarda-wrapper">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Se Divorciados/Separados, Modalidade de Guarda:</label>
           <select id="a_guarda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm bg-white">
@@ -477,38 +435,32 @@
           </select>
         </div>
 
-        <!-- WhatsApp / Telefone dos Pais -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Telefone / WhatsApp dos Pais (Opcional)</label>
           <input type="text" id="a_fone_pais" maxlength="15" oninput="maskPhone(this)" placeholder="(85) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm" />
         </div>
 
-        <!-- Outro Contato -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Outro Contato (Emergência) <span class="text-red-600">*</span></label>
           <input type="text" id="a_outro_contato" data-required="true" data-label="Outro Contato de Emergência" placeholder="Ex: Avó (85) 98765-4321" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- E-mail Pedagógico -->
         <div class="md:col-span-4">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">E-mail dos Pais</label>
           <input type="email" id="a_email_pais" placeholder="pais@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm lowercase" />
         </div>
 
-        <!-- Alergias -->
         <div class="md:col-span-6">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Alergias / Restrições Médicas</label>
           <input type="text" id="a_alergias" placeholder="Ex: Nenhuma (ou informe laudo/alergia alimentar)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
 
-        <!-- Observações -->
         <div class="md:col-span-6">
           <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Observações Gerais</label>
           <input type="text" id="a_observacoes" placeholder="Ex: Pessoas autorizadas a buscar, observações cadastrais..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm uppercase" />
         </div>
       </div>
 
-      <!-- Botões de Navegação Etapa 2 -->
       <div class="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row justify-between gap-3">
         <button type="button" onclick="goToStep(1)" class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
@@ -528,31 +480,25 @@
       <div class="border-b border-slate-100 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-inovar-navy">3. Detalhamento Financeiro e Ficha Financeira (2027)</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Confira ou ajuste o valor da anuidade e o parcelamento antes de gerar o contrato.</p>
+          <p class="text-xs sm:text-sm text-slate-500">Valor preenchido conforme a série selecionada. Escolha entre 12 ou 13 parcelas.</p>
         </div>
         <span class="text-xs font-semibold text-red-600 bg-red-50 px-3 py-1 rounded-full self-start">* Campos obrigatórios</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-6 bg-sky-50/60 p-4 rounded-2xl border border-sky-100">
-        <!-- Valor Anuidade -->
         <div>
           <label class="block text-xs sm:text-sm font-semibold text-inovar-navy mb-1">Valor do Contrato (Anuidade R$) <span class="text-red-600">*</span></label>
           <input type="text" id="f_anuidade" data-required="true" data-label="Valor do Contrato (Anuidade)" value="7.854,10" oninput="recalculateInstallments()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm font-bold text-inovar-navy" />
         </div>
 
-        <!-- Quantidade de Parcelas -->
         <div>
           <label class="block text-xs sm:text-sm font-semibold text-inovar-navy mb-1">Quantidade de Parcelas <span class="text-red-600">*</span></label>
           <select id="f_qtd_parcelas" data-required="true" data-label="Quantidade de Parcelas" onchange="recalculateInstallments()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm font-bold text-inovar-navy">
             <option value="12" selected>12 parcelas</option>
-            <option value="11">11 parcelas</option>
-            <option value="10">10 parcelas</option>
-            <option value="6">6 parcelas</option>
-            <option value="1">1 parcela (À vista)</option>
+            <option value="13">13 parcelas</option>
           </select>
         </div>
 
-        <!-- Dia de Vencimento -->
         <div>
           <label class="block text-xs sm:text-sm font-semibold text-inovar-navy mb-1">Dia de Vencimento (2ª em diante) <span class="text-red-600">*</span></label>
           <select id="f_dia_vencimento" data-required="true" data-label="Dia de Vencimento" onchange="recalculateInstallments()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-inovar-cyan focus:ring-2 focus:ring-inovar-cyan/20 outline-none text-sm font-bold text-inovar-navy">
@@ -564,7 +510,6 @@
         </div>
       </div>
 
-      <!-- Tabela Editável da Ficha Financeira -->
       <div class="overflow-x-auto rounded-xl border border-slate-200">
         <table class="w-full text-left border-collapse">
           <thead>
@@ -575,12 +520,10 @@
             </tr>
           </thead>
           <tbody id="ficha-editor-body" class="divide-y divide-slate-200 text-sm">
-            <!-- Preenchido via JS -->
           </tbody>
         </table>
       </div>
 
-      <!-- Botões de Navegação Etapa 3 -->
       <div class="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row justify-between gap-3">
         <button type="button" onclick="goToStep(2)" class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
@@ -597,7 +540,6 @@
     <!-- ETAPA 4: CONTRATO COMPLETO NA ÍNTEGRA E IMPRESSÃO                     -->
     <!-- ===================================================================== -->
     <section id="step-4" class="hidden">
-      <!-- Barra de Ações do Contrato (NÃO IMPRESSA) -->
       <div class="no-print mb-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">
@@ -620,11 +562,9 @@
         </div>
       </div>
 
-      <!-- DOCUMENTO DO CONTRATO NA ÍNTEGRA (FOLHA A4) -->
       <div id="print-area-wrapper" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-12 max-w-[210mm] mx-auto">
         <div class="contract-paper" id="contract-document">
 
-          <!-- CABEÇALHO DO CONTRATO -->
           <div class="text-center border-b-2 border-black pb-3 mb-4">
             <div class="flex items-center justify-center gap-3 mb-1">
               <svg width="46" height="46" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -646,13 +586,11 @@
             CONTRATO DE PRESTAÇÃO DE SERVIÇOS EDUCACIONAIS – 2027.
           </h1>
 
-          <!-- CONTRATADA -->
           <p>
             <strong>CONTRATADA:</strong><br/>
             <strong>COLÉGIO INOVAR – Escolinha Turma do Pererê S/C Ltda</strong>, pessoa jurídica de direito privado devidamente inscrita no CNPJ: 00.968.421/0001-00, com sede, na RUA CRUZ ABREU n° 765, Bairro: TAUAPE, Cidade/UF: FORTALEZA-CE, Cep: 60.130-440, Telefones: (85) 3257-3687, Whatsapp: (85) 98960-5500 / (85) 99236-3663, e-mail: escolinhaturmadoperere@hotmail.com, neste ato representada por seu representante legal;
           </p>
 
-          <!-- QUADRO DO CONTRATANTE E ALUNO PREENCHIDO AUTOMATICAMENTE -->
           <div style="border: 1px solid #000; padding: 8px 10px; margin: 10px 0; font-size: 10.5pt; line-height: 1.55;">
             <div style="font-weight: bold; margin-bottom: 4px; text-decoration: underline;">CONTRATANTE:</div>
             <div>
@@ -731,7 +669,6 @@
             </div>
           </div>
 
-          <!-- DETALHAMENTO FINANCEIRO E FICHA FINANCEIRA -->
           <div class="page-break-avoid" style="margin: 12px 0;">
             <div style="font-weight: bold; text-decoration: underline; margin-bottom: 6px;">DETALHAMENTO FINANCEIRO:</div>
             <table class="contract-table" style="width: 100%; margin-bottom: 10px; text-align: center;">
@@ -759,12 +696,10 @@
                 </tr>
               </thead>
               <tbody id="out_ficha_body">
-                <!-- Preenchido via JS -->
               </tbody>
             </table>
           </div>
 
-          <!-- TEXTO INTEGRAL DAS CLÁUSULAS (CAPÍTULOS I A XII - SEM NENHUMA REDUÇÃO) -->
           <div class="chapter-title">CAPÍTULO I – DAS PARTES</div>
           <p>
             Pelo presente instrumento particular de CONTRATO DE PRESTAÇÃO DE SERVIÇOS EDUCACIONAIS, as partes acima, sendo a primeira denominada CONTRATADA ou ESCOLA, neste ato representada por seu representante legal nos termos de seu instrumento constitutivo; a segunda, CONTRATANTE; e, se houver, CONTRATANTE SOLIDÁRIO; e, em conjunto, simplesmente PARTES, ajustam e convencionam a celebração do presente Contrato, que se regerá pelas cláusulas e condições a seguir estipuladas:
@@ -952,7 +887,7 @@
             E, por estarem justas e contratadas, as partes aderem integralmente às cláusulas e condições do presente Contrato de Prestação de Serviços Educacionais, mediante assinatura do respectivo CONTRATO DE PRESTAÇÃO DE SERVIÇOS EDUCACIONAIS, que contém as informações individualizadas da contratação, especialmente a identificação das partes, do(a) aluno(a), da unidade escolar, do curso, da série/ano, da Ficha Financeira, dos valores, das datas de vencimento, das condições comerciais e demais informações específicas da matrícula.
           </p>
 
-          <!-- LOCAL, DATA E ASSINATURAS FÍSICAS (EXATAMENTE COMO NO CONTRATO ORIGINAL) -->
+          <!-- LOCAL, DATA E ASSINATURAS FÍSICAS -->
           <div class="page-break-avoid" style="margin-top: 28px;">
             <p style="text-align: right; margin-bottom: 42px;">
               Fortaleza (CE), <span id="out_data_atual" class="font-bold"></span>.
@@ -981,17 +916,15 @@
 
   </main>
 
-  <!-- RODAPÉ (NÃO IMPRESSO) -->
+  <!-- RODAPÉ -->
   <footer class="no-print bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
     Colégio Inovar • Sistema Interno de Matrícula e Geração de Contrato 2027 • Fortaleza - CE
   </footer>
 
   <script>
-    // Estado atual do Wizard
     let currentStep = 1;
     let installmentsData = [];
 
-    // Inicialização ao carregar a página
     window.addEventListener('DOMContentLoaded', () => {
       recalculateInstallments();
     });
@@ -1049,7 +982,6 @@
           if (data.uf) document.getElementById('c_uf').value = data.uf.toUpperCase();
         }
       } catch (e) {
-        // Fallback silencioso se estiver offline
       } finally {
         loader.classList.add('hidden');
       }
@@ -1066,8 +998,34 @@
     }
 
     // =========================================================================
-    // CÁLCULO E EDIÇÃO DA FICHA FINANCEIRA
+    // CÁLCULO E EDIÇÃO DA FICHA FINANCEIRA POR SEGMENTO (2027)
     // =========================================================================
+    function updateAnuidadeBySerie() {
+      const serie = document.getElementById('a_serie').value;
+      const anuidadeInput = document.getElementById('f_anuidade');
+      if (!serie) return;
+
+      if (serie.startsWith('INFANTIL')) {
+        anuidadeInput.value = '6.778,46';
+      } else if (
+        serie.startsWith('1º ANO') ||
+        serie.startsWith('2º ANO') ||
+        serie.startsWith('3º ANO') ||
+        serie.startsWith('4º ANO') ||
+        serie.startsWith('5º ANO')
+      ) {
+        anuidadeInput.value = '7.854,10';
+      } else if (
+        serie.startsWith('6º ANO') ||
+        serie.startsWith('7º ANO') ||
+        serie.startsWith('8º ANO') ||
+        serie.startsWith('9º ANO')
+      ) {
+        anuidadeInput.value = '8.044,98';
+      }
+      recalculateInstallments();
+    }
+
     function parseBRL(str) {
       if (!str) return 0;
       const clean = str.replace(/\./g, '').replace(',', '.').replace(/[^\d.-]/g, '');
@@ -1080,11 +1038,10 @@
 
     function recalculateInstallments() {
       const anuidadeVal = parseBRL(document.getElementById('f_anuidade').value);
-      const qtd = parseInt(document.getElementById('f_qtd_parcelas').value, 10) || 12;
+      const qtd = parseInt(document.getElementById('f_qtd_parcelas').value, 10) === 13 ? 13 : 12;
       const dia = document.getElementById('f_dia_vencimento').value || '10';
 
-      const baseParcela = Math.floor((anuidadeVal / qtd) * 100) / 100;
-      const diff = Math.round((anuidadeVal - baseParcela * qtd) * 100) / 100;
+      const parcelaExact = Math.round((anuidadeVal / qtd) * 100) / 100;
 
       installmentsData = [];
       for (let i = 1; i <= qtd; i++) {
@@ -1092,15 +1049,14 @@
         if (i === 1) {
           venc = 'Assinatura';
         } else {
-          // Meses 02 a 12 de 2027 conforme modelo do contrato
-          const month = String(i).padStart(2, '0');
+          const monthNum = qtd === 13 ? (i - 1) : i;
+          const month = String(monthNum).padStart(2, '0');
           venc = `${dia}/${month}/2027`;
         }
-        const val = i === 1 ? baseParcela + diff : baseParcela;
         installmentsData.push({
           parcela: i,
           vencimento: venc,
-          valor: formatBRL(val)
+          valor: formatBRL(parcelaExact)
         });
       }
       renderFichaEditor();
@@ -1137,7 +1093,6 @@
       const requiredFields = section.querySelectorAll('[data-required="true"]');
       const missingLabels = [];
 
-      // Limpa erros anteriores
       section.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
 
       requiredFields.forEach(field => {
@@ -1147,7 +1102,6 @@
         }
       });
 
-      // Validação específica do rádio de Turno na Etapa 2
       if (stepNum === 2) {
         const turnoChecked = document.querySelector('input[name="a_turno"]:checked');
         if (!turnoChecked) {
@@ -1185,7 +1139,6 @@
     }
 
     function tryGoToStep(targetStep) {
-      // Permite voltar livremente, mas exige validação para avançar
       if (targetStep <= currentStep) {
         hideValidationBanner();
         goToStep(targetStep);
@@ -1239,7 +1192,6 @@
     function populateContract() {
       const getVal = (id) => (document.getElementById(id).value || '').trim();
 
-      // Dados do Contratante
       const cNome = getVal('c_nome').toUpperCase();
       const cCpf = getVal('c_cpf');
       document.getElementById('out_c_nome').textContent = cNome;
@@ -1260,7 +1212,6 @@
       document.getElementById('out_c_profissao').textContent = getVal('c_profissao').toUpperCase();
       document.getElementById('out_c_trabalho').textContent = getVal('c_trabalho').toUpperCase() || '—';
 
-      // Dados do Aluno e Filiação
       document.getElementById('out_a_pai').textContent = getVal('a_pai').toUpperCase();
       document.getElementById('out_a_mae').textContent = getVal('a_mae').toUpperCase();
       document.getElementById('out_a_nome').textContent = getVal('a_nome').toUpperCase();
@@ -1272,28 +1223,23 @@
       document.getElementById('out_a_alergias').textContent = getVal('a_alergias').toUpperCase() || 'NENHUMA';
       document.getElementById('out_a_observacoes').textContent = getVal('a_observacoes').toUpperCase() || '—';
 
-      // Checkboxes Situação dos Pais
       const sit = getVal('a_situacao_pais');
       document.getElementById('chk_casados').textContent = sit === 'Casados' ? 'X' : '  ';
       document.getElementById('chk_separados').textContent = sit === 'Separados' ? 'X' : '  ';
       document.getElementById('chk_divorciados').textContent = sit === 'Divorciados' ? 'X' : '  ';
       document.getElementById('chk_outros').textContent = sit === 'Outros' ? 'X' : '  ';
 
-      // Checkboxes Guarda
       const guarda = getVal('a_guarda');
       document.getElementById('chk_unilateral').textContent = guarda === 'Unilateral' ? 'X' : '  ';
       document.getElementById('chk_compartilhada').textContent = guarda === 'Compartilhada' ? 'X' : '  ';
 
-      // Checkboxes Turno
       const turno = document.querySelector('input[name="a_turno"]:checked')?.value || '';
       document.getElementById('chk_manha').textContent = turno === 'Manhã' ? 'X' : '  ';
       document.getElementById('chk_tarde').textContent = turno === 'Tarde' ? 'X' : '  ';
 
-      // Assinatura Contratante
       document.getElementById('out_assinatura_contratante').textContent = cNome;
       document.getElementById('out_assinatura_cpf').textContent = `CPF: ${cCpf}`;
 
-      // Data atual automática no rodapé do contrato
       const hoje = new Date();
       const meses = [
         'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
@@ -1304,10 +1250,9 @@
       const anoAtual = hoje.getFullYear();
       document.getElementById('out_data_atual').textContent = `${diaAtual} de ${mesAtual} de ${anoAtual}`;
 
-      // Detalhamento Financeiro e Ficha Financeira
       document.getElementById('out_f_anuidade').textContent = getVal('f_anuidade');
       const qtdVal = getVal('f_qtd_parcelas');
-      document.getElementById('out_f_qtd_parcelas').textContent = qtdVal === '1' ? '1 parcela' : `${qtdVal} parcelas`;
+      document.getElementById('out_f_qtd_parcelas').textContent = `${qtdVal} parcelas`;
 
       const fichaOut = document.getElementById('out_ficha_body');
       fichaOut.innerHTML = '';
@@ -1347,6 +1292,7 @@
       document.getElementById('a_nome').value = 'JOÃO MIGUEL DA SILVA SOUZA';
       document.getElementById('a_matricula').value = '2027-001';
       document.getElementById('a_serie').value = '1º ANO - ENSINO FUNDAMENTAL';
+      updateAnuidadeBySerie();
       document.querySelector('input[name="a_turno"][value="Manhã"]').checked = true;
       document.getElementById('a_pai').value = 'CARLOS EDUARDO SOUZA';
       document.getElementById('a_mae').value = 'MARIA HELENA DA SILVA SOUZA';
